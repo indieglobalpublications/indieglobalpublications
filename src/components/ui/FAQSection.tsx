@@ -21,8 +21,16 @@ const faqs = [
   }
 ];
 
-export default function FAQSection(props: { items?: { question: string; answer: string }[] }) {
-  const items = props.items || faqs;
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export interface FAQSectionProps {
+  items?: FAQItem[];
+}
+
+export default function FAQSection({ items = faqs }: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
