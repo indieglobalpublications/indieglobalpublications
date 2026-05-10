@@ -1,7 +1,7 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SiloNav from '@/components/layout/SiloNav';
-import FAQSection from '@/components/ui/FAQSection';
+import ServiceFAQ from '@/components/ui/ServiceFAQ';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -52,7 +52,7 @@ export default function FAQPage() {
           </div>
         </section>
 
-        <FAQSection items={allFaqs} />
+        <ServiceFAQ items={allFaqs} />
       </main>
       <Footer />
     </>

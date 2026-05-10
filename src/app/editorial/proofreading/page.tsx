@@ -3,7 +3,7 @@ import Footer from '@/components/layout/Footer';
 import SiloNav from '@/components/layout/SiloNav';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import ServiceTierCard from '@/components/ui/ServiceTierCard';
-import FAQSection from '@/components/ui/FAQSection';
+import ServiceFAQ from '@/components/ui/ServiceFAQ';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -96,7 +96,7 @@ export default function ProofreadingPage() {
           </div>
         </section>
 
-        <FAQSection items={faqs} />
+        <ServiceFAQ items={faqs} />
       </main>
       <Footer />
     </>

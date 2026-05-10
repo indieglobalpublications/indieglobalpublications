@@ -7,7 +7,7 @@ import ProcessSection from '@/components/ui/ProcessSection';
 import Bookshelf from '@/components/ui/Bookshelf';
 import CustomCursor from '@/components/ui/CustomCursor';
 import PublishingRoadmap from '@/components/ui/PublishingRoadmap';
-import FAQSection from '@/components/ui/FAQSection';
+import ServiceFAQ from '@/components/ui/ServiceFAQ';
 
 export const metadata = {
   title: 'Indie Global Publications | From Manuscript to Masterpiece',
@@ -207,7 +207,7 @@ export default function Home() {
         </section>
 
         {/* FAQs */}
-        <FAQSection />
+        <ServiceFAQ />
 
         {/* Final CTA */}
         <section className="py-60 text-center relative overflow-hidden">
