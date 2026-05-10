@@ -21,16 +21,16 @@ const faqs = [
   }
 ];
 
-interface FAQItem {
+export interface FAQItem {
   question: string;
   answer: string;
 }
 
-interface FAQSectionProps {
+export interface FAQSectionProps {
   items?: FAQItem[];
 }
 
-export default function FAQSection({ items = faqs }: FAQSectionProps) {
+const FAQSection: React.FC<FAQSectionProps> = ({ items = faqs }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -77,4 +77,6 @@ export default function FAQSection({ items = faqs }: FAQSectionProps) {
       </div>
     </section>
   );
-}
+};
+
+export default FAQSection;
