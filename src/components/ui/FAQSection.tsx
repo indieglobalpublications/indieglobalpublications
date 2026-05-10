@@ -21,7 +21,16 @@ const faqs = [
   }
 ];
 
-export default function FAQSection() {
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface FAQSectionProps {
+  items?: FAQItem[];
+}
+
+export default function FAQSection({ items = faqs }: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -41,7 +50,7 @@ export default function FAQSection() {
           </div>
 
           <div className="lg:w-2/3 space-y-6">
-            {faqs.map((faq, i) => (
+            {items.map((faq, i) => (
               <div key={i} className="glass-card overflow-hidden transition-all duration-500">
                 <button
                   onClick={() => setOpenIndex(openIndex === i ? null : i)}
