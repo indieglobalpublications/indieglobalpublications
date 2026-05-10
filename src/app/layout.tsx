@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     title: 'Indie Global Publications — Premier Author Services Platform',
     description:
       'World-class editorial, design, distribution, and marketing services for independent authors. Reach 40,000+ retailers across 150+ countries.',
-    images: [{ url: '/og-image.webp', width: 1200, height: 630, alt: 'Indie Global Publications' }],
+    images: [{ url: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=1200&h=630', width: 1200, height: 630, alt: 'Indie Global Publications' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Indie Global Publications — Premier Author Services',
     description: 'World-class author services: editing, design, distribution & marketing.',
-    images: ['/og-image.webp'],
+    images: ['https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=1200&h=630'],
   },
   robots: { index: true, follow: true },
   alternates: {

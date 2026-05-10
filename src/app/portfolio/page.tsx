@@ -7,10 +7,10 @@ import Image from 'next/image';
 
 export default function PortfolioPage() {
   const works = [
-    { title: 'The Silent Horizon', category: 'Fiction', author: 'Elena Rossi', cover: '/cover-fiction.png' },
-    { title: 'Beyond the Void', category: 'Sci-Fi', author: 'Marcus Vane', cover: '/cover-scifi.png' },
-    { title: 'Echoes of Time', category: 'Mystery', author: 'Sarah J. Williams', cover: '/cover-mystery.png' },
-    { title: 'Stellar Drift', category: 'Sci-Fi', author: 'James Robert', cover: '/cover-scifi.png' },
+    { title: 'The Silent Horizon', category: 'Fiction', author: 'Elena Rossi', cover: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=800' },
+    { title: 'Beyond the Void', category: 'Sci-Fi', author: 'Marcus Vane', cover: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&q=80&w=800' },
+    { title: 'Echoes of Time', category: 'Mystery', author: 'Sarah J. Williams', cover: 'https://images.unsplash.com/photo-1589998059171-988d887df646?auto=format&fit=crop&q=80&w=800' },
+    { title: 'Stellar Drift', category: 'Sci-Fi', author: 'James Robert', cover: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&q=80&w=800' },
   ];
 
   return (
@@ -23,7 +23,7 @@ export default function PortfolioPage() {
             <span className="section-tag mb-8">Featured Work</span>
             <h1 className="text-7xl md:text-9xl font-semibold mb-10 leading-tight">
               A Collection of <br />
-              <span className="gold-gradient-text italic">Masterpieces</span>
+              <span className="brand-gradient-text italic">Masterpieces</span>
             </h1>
             <p className="text-2xl text-slate font-light leading-relaxed">
               Explore a curated selection of books we've helped bring to life. 

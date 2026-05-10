@@ -6,7 +6,7 @@ export function getMetadata({
   title,
   description,
   path,
-  image = '/og-image.webp',
+  image = 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=1200&h=630',
 }: {
   title: string;
   description: string;
