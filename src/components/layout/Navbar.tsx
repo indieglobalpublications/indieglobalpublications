@@ -61,7 +61,7 @@ export default function Navbar() {
           <ul className="hidden lg:flex items-center gap-4" role="list">
             {navLinks.map((link) => (
               <li key={link.label} className="relative"
-                onMouseEnter={() => link.children.length > 0 && setActiveDropdown(link.label)}
+                onMouseEnter={() => (link.children?.length ?? 0) > 0 && setActiveDropdown(link.label)}
                 onMouseLeave={() => setActiveDropdown(null)}>
                 <Link
                   href={link.href}
@@ -122,7 +122,7 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}>
                   {link.label}
                 </Link>
-                {link.children.map((child) => (
+                {link.children?.map((child) => (
                   <Link key={child.href} href={child.href}
                     className="block px-8 py-2 text-sm text-[#C0C0C0] hover:text-white transition-colors"
                     onClick={() => setMobileOpen(false)}>
