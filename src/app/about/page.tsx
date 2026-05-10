@@ -55,7 +55,7 @@ export default function AboutPage() {
             <SiloNav items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
             <AnimatedSection>
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                Our <span className="emerald-gradient-text">Expertise</span>
+                Our <span className="brand-gradient-text">Expertise</span>
               </h1>
               <p className="text-lg md:text-xl text-[#C0C0C0] max-w-2xl mx-auto leading-relaxed">
                 We are a global team of publishing veterans dedicated to bringing professional-grade 

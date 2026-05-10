@@ -12,6 +12,7 @@
   --color-navy: #0A1128;
   --color-navy-light: #1C2541;
   --color-slate: #64748B;
+  --color-burgundy: #4A0E2E;
   --color-gold: #D4AF37;
   --color-emerald: #10B981;
   --color-parchment: #FCFBFA;
@@ -124,6 +125,11 @@ h1, h2, h3, h4, h5, h6 {
   .gold-gradient-text {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, var(--color-gold) 0%, #B8860B 100%);
+  }
+
+  .brand-gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-gold) 100%);
   }
 
   .navy-gradient {

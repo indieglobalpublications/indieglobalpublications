@@ -17,7 +17,7 @@ export default function ContactPage() {
                 <span className="section-tag mb-8">Get in Touch</span>
                 <h1 className="text-7xl md:text-9xl font-semibold mb-10 leading-tight">
                   Let's Begin Your <br />
-                  <span className="gold-gradient-text italic">Legacy</span>
+                  <span className="brand-gradient-text italic">Legacy</span>
                 </h1>
                 <p className="text-2xl text-slate font-light leading-relaxed">
                   Your manuscript is a legacy in waiting. Reach out to our team to start your journey 

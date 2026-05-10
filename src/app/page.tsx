@@ -35,7 +35,7 @@ export default function Home() {
       <main className="bg-parchment min-h-screen text-navy selection:bg-gold/20 selection:text-navy overflow-hidden">
         
         {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-noise">
+        <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 bg-noise">
           {/* Decorative Background Elements */}
           <div className="absolute top-[-10%] left-[-5%] w-[40vw] h-[40vw] bg-gold/5 blur-[120px] rounded-full animate-float" />
           <div className="absolute bottom-[-10%] right-[-5%] w-[40vw] h-[40vw] bg-navy/5 blur-[120px] rounded-full animate-float-delayed" />
@@ -48,7 +48,7 @@ export default function Home() {
                 </span>
                 <h1 className="text-7xl md:text-8xl lg:text-[10rem] font-semibold mb-10 leading-[0.85] tracking-tight text-navy text-balance">
                   From Manuscript <br />
-                  <span className="gold-gradient-text italic">to Masterpiece</span>
+                  <span className="brand-gradient-text italic">to Masterpiece</span>
                 </h1>
                 <p className="text-xl md:text-2xl text-slate max-w-3xl mx-auto mb-16 font-light leading-relaxed text-balance">
                   A bespoke publishing partner for authors who value quality over compromise. 
@@ -84,7 +84,7 @@ export default function Home() {
               <span className="section-tag mb-8">Service Excellence</span>
               <h2 className="text-6xl md:text-8xl font-semibold mb-10 leading-tight">
                 Refined Publishing <br />
-                <span className="gold-gradient-text">for the Modern Author</span>
+                <span className="brand-gradient-text">for the Modern Author</span>
               </h2>
               <p className="text-2xl text-slate font-light leading-relaxed">
                 We provide the structural integrity and creative brilliance 
@@ -140,7 +140,7 @@ export default function Home() {
               <span className="section-tag bg-white/5 text-gold border-white/10 mb-8">Unrivaled Scale</span>
               <h2 className="text-6xl md:text-8xl font-semibold mb-12">
                 A Presence Without <br />
-                <span className="gold-gradient-text italic">Boundaries</span>
+                <span className="brand-gradient-text italic">Boundaries</span>
               </h2>
               <p className="text-2xl text-white/60 font-light max-w-3xl">
                 We connect your manuscript to a network of 40,000+ retail partners across 

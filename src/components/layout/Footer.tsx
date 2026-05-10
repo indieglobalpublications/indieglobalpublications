@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 const silos = [
   {
@@ -44,15 +45,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-20">
           {/* Brand column */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-4 mb-8 group" aria-label="Indie Global Publications">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 group-hover:rotate-[360deg]"
-                style={{ background: 'var(--color-white)', color: 'var(--color-navy)' }}>
-                <span className="font-bold text-base font-serif italic">I</span>
-              </div>
-              <div className="flex flex-col leading-none">
-                <span className="font-bold text-sm tracking-tight text-white">Indie Global</span>
-                <span className="text-gold text-[10px] font-bold tracking-[0.3em] uppercase mt-1">Publications</span>
-              </div>
+            <Link href="/" className="flex items-center mb-8 group" aria-label="Indie Global Publications">
+              <Image 
+                src="/logo.png" 
+                alt="Indie Global Publications Logo" 
+                width={160} 
+                height={50} 
+                className="h-20 w-auto object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+              />
             </Link>
             <p className="text-white/40 text-sm leading-relaxed mb-10 max-w-xs">
               A premium publishing house dedicated to the art of global storytelling. 

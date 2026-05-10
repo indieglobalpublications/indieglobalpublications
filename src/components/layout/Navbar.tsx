@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -43,17 +44,17 @@ export default function Navbar() {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10" aria-label="Main navigation">
-        <div className="flex items-center justify-between h-20 py-4">
+        <div className="flex items-center justify-between h-24 py-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-4 group" aria-label="Indie Global Publications home">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 group-hover:rotate-[360deg]"
-              style={{ background: 'var(--color-navy)' }}>
-              <span className="text-white font-bold text-base font-serif italic">I</span>
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="font-bold text-sm tracking-tight text-navy">Indie Global</span>
-              <span className="text-gold text-[10px] font-bold tracking-[0.3em] uppercase mt-1">Publications</span>
-            </div>
+          <Link href="/" className="flex items-center group" aria-label="Indie Global Publications home">
+            <Image 
+              src="/logo.png" 
+              alt="Indie Global Publications Logo" 
+              width={180} 
+              height={60} 
+              className="h-20 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+              priority
+            />
           </Link>
 
           {/* Desktop Nav */}

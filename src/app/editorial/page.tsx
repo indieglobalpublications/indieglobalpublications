@@ -95,7 +95,7 @@ export default function EditorialPage() {
             
             <AnimatedSection>
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                Editorial <span className="emerald-gradient-text">Excellence</span>
+                Editorial <span className="brand-gradient-text">Excellence</span>
               </h1>
               <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl leading-relaxed mb-10">
                 Precision-engineered editorial services designed to elevate your manuscript to professional standards. 
