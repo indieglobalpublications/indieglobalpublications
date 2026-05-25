@@ -76,7 +76,7 @@ export default function ProofreadingPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Proof<span className="emerald-gradient-text">reading</span>
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl leading-relaxed">
+              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">
                 Zero errors. That is our standard. Our meticulous proofreaders provide the final 
                 layer of security, ensuring your book is polished to perfection and ready for the world.
               </p>

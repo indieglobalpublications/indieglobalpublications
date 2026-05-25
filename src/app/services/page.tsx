@@ -74,7 +74,7 @@ export default function ServicesPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Publishing <span className="brand-gradient-text">Excellence</span>
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl mx-auto leading-relaxed mb-10">
+              <p className="text-lg md:text-xl text-silver max-w-3xl mx-auto leading-relaxed mb-10">
                 A bespoke publishing partner for authors who value quality over compromise. 
                 Explore our comprehensive suite of services below.
               </p>

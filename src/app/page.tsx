@@ -6,8 +6,9 @@ import TrustBar from '@/components/ui/TrustBar';
 import ProcessSection from '@/components/ui/ProcessSection';
 import Bookshelf from '@/components/ui/Bookshelf';
 import CustomCursor from '@/components/ui/CustomCursor';
-import PublishingRoadmap from '@/components/ui/PublishingRoadmap';
 import ServiceFAQ from '@/components/ui/ServiceFAQ';
+import HeroContactForm from '@/components/forms/HeroContactForm';
+import GetInTouchSection from '@/components/ui/GetInTouchSection';
 
 export const metadata = {
   title: 'Indie Global Publications | From Manuscript to Masterpiece',
@@ -35,40 +36,43 @@ export default function Home() {
       <main className="bg-parchment min-h-screen text-navy selection:bg-gold/20 selection:text-navy overflow-hidden">
         
         {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 bg-noise">
+        <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-36 pb-20 bg-gradient-to-br from-espresso-light via-espresso to-espresso-dark bg-noise z-10">
           {/* Decorative Background Elements */}
-          <div className="absolute top-[-10%] left-[-5%] w-[40vw] h-[40vw] bg-gold/5 blur-[120px] rounded-full animate-float" />
-          <div className="absolute bottom-[-10%] right-[-5%] w-[40vw] h-[40vw] bg-navy/5 blur-[120px] rounded-full animate-float-delayed" />
+          <div className="absolute top-[-10%] left-[-5%] w-[40vw] h-[40vw] bg-gold/10 blur-[120px] rounded-full animate-float" />
+          <div className="absolute bottom-[-10%] right-[-5%] w-[40vw] h-[40vw] bg-parchment/5 blur-[120px] rounded-full animate-float-delayed" />
 
           <div className="container mx-auto px-6 z-10">
             <AnimatedSection>
-              <div className="flex flex-col items-center text-center">
-                <span className="section-tag mb-10">
-                  Global Publishing Excellence
-                </span>
-                <h1 className="text-7xl md:text-8xl lg:text-[10rem] font-semibold mb-10 leading-[0.85] tracking-tight text-navy text-balance">
-                  From Manuscript <br />
-                  <span className="brand-gradient-text italic">to Masterpiece</span>
-                </h1>
-                <p className="text-xl md:text-2xl text-slate max-w-3xl mx-auto mb-16 font-light leading-relaxed text-balance">
-                  A bespoke publishing partner for authors who value quality over compromise. 
-                  We bring your vision to life with world-class design and global reach.
-                </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
-                  <button className="btn-primary group">
-                    Start Your Journey
-                  </button>
-                  <button className="btn-outline">
-                    Explore Services
-                  </button>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                {/* Left Column */}
+                <div className="lg:col-span-7 flex flex-col justify-center text-left">
+                  <div className="inline-block self-start mb-6">
+                    <span className="px-4 py-2 bg-silver/10 border border-silver/20 text-silver font-sans text-xs md:text-sm tracking-wide rounded">
+                      Ensuring Worldwide Publication of your Stories
+                    </span>
+                  </div>
+                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-6 leading-tight text-balance">
+                    Publish Your Book Over Renowned Platforms through our Book Publishing Services
+                  </h1>
+                  <p className="text-silver/80 text-base md:text-lg font-sans font-light mb-8 leading-relaxed">
+                    There are hundreds of thousands of writers who have poured their heart and soul into writing a manuscript, but book publishing companies reject them for some odd reasons. We provide solutions for all those aspiring authors at <span className="text-white font-medium">Indie Global Publications</span> to address the multi-faceted 'strange reasons' that are blocking them from actualizing their dreams. Our company of professional book publishers helps aspiring writers make their mark and earn the reputation they deserve.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <button className="px-8 py-4 bg-white text-midnight hover:bg-silver hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 font-sans font-semibold tracking-wider rounded uppercase text-xs md:text-sm shadow-lg">
+                      Get a Quote
+                    </button>
+                    <button className="px-8 py-4 bg-white text-midnight hover:bg-silver hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 font-sans font-semibold tracking-wider rounded uppercase text-xs md:text-sm shadow-lg">
+                      Live Chat
+                    </button>
+                  </div>
+                </div>
+
+                {/* Right Column */}
+                <div className="lg:col-span-5 w-full flex justify-center lg:justify-end">
+                  <HeroContactForm />
                 </div>
               </div>
             </AnimatedSection>
-          </div>
-
-          {/* Scroll Indicator */}
-          <div className="absolute bottom-16 left-1/2 -translate-x-1/2 flex flex-col items-center gap-6 opacity-30">
-            <div className="w-[1px] h-20 bg-gradient-to-b from-navy to-transparent" />
           </div>
         </section>
 
@@ -92,7 +96,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-y-24 gap-x-16">
               {[
                 {
                   title: 'Editorial Rigor',
@@ -108,10 +112,25 @@ export default function Home() {
                   title: 'Global Influence',
                   desc: 'Unrivaled distribution to 40,000+ retailers, ensuring your voice resonates on a global scale.',
                   tag: 'Unmatched Reach'
+                },
+                {
+                  title: 'Prestige Formatting',
+                  desc: 'Exquisite typesetting and interior layouts that ensure your book is as beautiful to read as it is to hold.',
+                  tag: 'Interior Artistry'
+                },
+                {
+                  title: 'Metadata & ISBN Setup',
+                  desc: 'Complete registration, barcode generation, and search optimization to make your book discoverable instantly.',
+                  tag: 'Complete Setup'
+                },
+                {
+                  title: 'Author Marketing',
+                  desc: 'Strategic campaign design and premium promotional assets crafted to build your brand and connect with readers.',
+                  tag: 'Promotional Suite'
                 }
               ].map((service) => (
                 <div key={service.title} className="group cursor-default">
-                  <span className="text-[11px] font-bold tracking-widest text-gold uppercase mb-6 block opacity-60">{service.tag}</span>
+                  <span className="text-xs font-bold tracking-widest text-navy uppercase mb-6 block opacity-80">{service.tag}</span>
                   <h3 className="text-3xl font-semibold mb-6 text-navy">{service.title}</h3>
                   <p className="text-xl text-slate font-light leading-relaxed mb-10">
                     {service.desc}
@@ -122,8 +141,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-        {/* Interactive Roadmap */}
-        <PublishingRoadmap />
 
         {/* Global Reach Section */}
         <section className="py-40 bg-navy text-white relative overflow-hidden bg-noise">
@@ -157,7 +174,7 @@ export default function Home() {
               ].map((stat) => (
                 <div key={stat.label} className="text-center group">
                   <div className="text-5xl md:text-7xl font-semibold text-gold mb-4 transition-transform group-hover:scale-110 duration-500">{stat.value}</div>
-                  <div className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/40">{stat.label}</div>
+                  <div className="text-xs font-bold tracking-[0.3em] uppercase text-white/60">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -197,7 +214,7 @@ export default function Home() {
                     </p>
                     <div className="pl-10">
                       <p className="font-bold text-xl text-navy">{t.author}</p>
-                      <p className="text-gold text-xs uppercase tracking-[0.2em] mt-2">{t.role}</p>
+                      <p className="text-gold-dark text-xs uppercase tracking-[0.2em] mt-2">{t.role}</p>
                     </div>
                   </div>
                 ))}
@@ -225,8 +242,8 @@ export default function Home() {
           </div>
         </section>
 
-
-
+        {/* Get in Touch Section */}
+        <GetInTouchSection />
 
       </main>
       <Footer />

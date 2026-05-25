@@ -91,7 +91,7 @@ export default function LineEditingPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Line <span className="emerald-gradient-text">Editing</span>
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl leading-relaxed">
+              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">
                 Elevate your prose. We focus on the musicality of your writing, ensuring every sentence 
                 resonates with your audience and your unique voice remains the star.
               </p>

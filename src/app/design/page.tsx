@@ -20,7 +20,7 @@ const designServices = [
     href: '/design/cover-design',
     badge: 'Visual Impact',
     icon: (
-      <svg className="w-6 h-6 text-[#00A86B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-6 h-6 text-jade" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
       </svg>
     ),
@@ -31,7 +31,7 @@ const designServices = [
     href: '/design/interior-formatting',
     badge: 'Readability',
     icon: (
-      <svg className="w-6 h-6 text-[#00A86B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg className="w-6 h-6 text-jade" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h7" />
       </svg>
     ),
@@ -51,7 +51,7 @@ export default function DesignHubPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Premium <span className="emerald-gradient-text">Design</span>
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl leading-relaxed mb-10">
+              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed mb-10">
                 Visual storytelling that starts from the outside in. From iconic covers to meticulous interior 
                 formatting, we ensure your book is as beautiful as the story it tells.
               </p>

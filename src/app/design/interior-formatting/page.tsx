@@ -91,7 +91,7 @@ export default function InteriorFormattingPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Interior <span className="emerald-gradient-text">Formatting</span>
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl leading-relaxed">
+              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">
                 The architecture of readability. We meticulously typeset your book to ensure a 
                 distraction-free, professional reading experience across all print and digital platforms.
               </p>

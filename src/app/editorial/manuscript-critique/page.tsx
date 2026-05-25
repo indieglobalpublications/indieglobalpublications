@@ -95,7 +95,7 @@ export default function ManuscriptCritiquePage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Manuscript <span className="emerald-gradient-text">Critique</span>
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl leading-relaxed">
+              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">
                 Transform your draft into a masterpiece. Our structural analysis identifies core strengths and weaknesses, 
                 giving you a clear roadmap to a publishable manuscript.
               </p>

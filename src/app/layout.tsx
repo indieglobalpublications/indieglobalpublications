@@ -1,5 +1,19 @@
 import type { Metadata } from 'next';
+import { Outfit, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['100', '300', '400', '500', '600', '700'],
+  variable: '--font-body',
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-heading',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.indieglobalpublications.com'),
@@ -51,17 +65,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="scroll-smooth">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
-          rel="stylesheet"
-        />
         <link rel="icon" href="/favicon.png" />
       </head>
-      <body className="bg-parchment text-navy font-sans antialiased">
+      <body className={`bg-parchment text-navy font-sans antialiased ${outfit.variable} ${cormorantGaramond.variable}`}>
         <div className="noise-overlay" />
         {children}
       </body>

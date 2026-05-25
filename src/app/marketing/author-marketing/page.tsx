@@ -79,7 +79,7 @@ export default function MarketingPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Author <span className="emerald-gradient-text">Marketing</span>
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl leading-relaxed">
+              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">
                 Connect with your readers. We build and execute data-driven marketing strategies 
                 designed to turn browsers into buyers and authors into household names.
               </p>

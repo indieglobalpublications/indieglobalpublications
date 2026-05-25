@@ -92,7 +92,7 @@ export default function CoverDesignPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Cover <span className="emerald-gradient-text">Design</span>
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl leading-relaxed">
+              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">
                 They say don't judge a book by its cover, but everyone does. We ensure yours makes 
                 an unforgettable first impression, blending artistic excellence with market strategy.
               </p>

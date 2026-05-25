@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
-
 :root {
   --font-body: 'Outfit', system-ui, sans-serif;
   --font-heading: 'Cormorant Garamond', serif;
@@ -11,7 +9,7 @@
   /* Minimalist Sophistication Palette */
   --color-navy: #0A1128;
   --color-navy-light: #1C2541;
-  --color-slate: #64748B;
+  --color-slate: #374151;
   --color-burgundy: #4A0E2E;
   --color-gold: #D4AF37;
   --color-emerald: #10B981;
@@ -95,7 +93,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .btn-gold {
-    @apply inline-flex items-center gap-4 px-10 py-5 rounded-full font-medium text-white text-sm tracking-widest uppercase transition-all duration-500;
+    @apply inline-flex items-center gap-4 px-10 py-5 rounded-full font-medium text-navy text-sm tracking-widest uppercase transition-all duration-500;
     background: var(--color-gold);
   }
 
@@ -117,9 +115,9 @@ h1, h2, h3, h4, h5, h6 {
 
   .section-tag {
     @apply inline-flex items-center gap-3 px-6 py-2.5 rounded-full text-[11px] font-bold tracking-[0.25em] uppercase;
-    background: rgba(100, 116, 139, 0.05);
+    background: rgba(55, 65, 81, 0.05);
     color: var(--color-slate);
-    border: 1px solid rgba(100, 116, 139, 0.1);
+    border: 1px solid rgba(55, 65, 81, 0.1);
   }
 
   .gold-gradient-text {
@@ -163,24 +161,23 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Creative Cursor */
+/* Creative Cursor — subtle gold ring only on hover, no dot at rest */
 .custom-cursor {
-  width: 20px;
-  height: 20px;
-  background: var(--color-gold);
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 2px solid transparent;
   border-radius: 50%;
   position: fixed;
   pointer-events: none;
   z-index: 9999;
-  mix-blend-mode: difference;
-  transition: transform 0.2s ease, background 0.3s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .custom-cursor.hovering {
-  transform: scale(4);
-  background: rgba(212, 175, 55, 0.2);
-  mix-blend-mode: normal;
-  border: 1px solid var(--color-gold);
+  transform: scale(1);
+  border-color: var(--color-gold);
+  background: rgba(212, 175, 55, 0.08);
 }
 
 /* Scroll Roadmap SVG */
@@ -195,21 +192,3 @@ h1, h2, h3, h4, h5, h6 {
     stroke-dashoffset: 0;
   }
 }
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-.animate-float {
-  animation: float 10s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-float-delayed {
-  animation: float 10s ease-in-out 5s infinite;
-  will-change: transform;
-}
-
-
-

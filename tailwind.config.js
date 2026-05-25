@@ -5,7 +5,6 @@ module.exports = {
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -15,9 +14,10 @@ module.exports = {
         },
         gold: {
           DEFAULT: '#D4AF37',
+          dark: '#B8860B',
         },
         slate: {
-          DEFAULT: '#64748B',
+          DEFAULT: '#374151',
         },
         parchment: {
           DEFAULT: '#FCFBFA',
@@ -33,6 +33,15 @@ module.exports = {
         },
         emerald: {
           DEFAULT: '#10B981',
+        },
+        jade: {
+          DEFAULT: '#00A86B',
+          light: '#00d488',
+        },
+        espresso: {
+          DEFAULT: '#1E110A',
+          light: '#2D1B10',
+          dark: '#0F0805',
         },
         silver: {
           DEFAULT: '#C0C0C0',

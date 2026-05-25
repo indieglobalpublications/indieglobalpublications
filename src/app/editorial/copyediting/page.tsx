@@ -76,7 +76,7 @@ export default function CopyeditingPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Copy<span className="emerald-gradient-text">editing</span>
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl leading-relaxed">
+              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">
                 Precision is our priority. We handle the technical heavy lifting, ensuring your manuscript 
                 is grammatically flawless and internally consistent from first page to last.
               </p>

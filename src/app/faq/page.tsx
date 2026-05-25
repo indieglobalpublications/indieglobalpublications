@@ -46,7 +46,7 @@ export default function FAQPage() {
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
               Knowledge <span className="emerald-gradient-text">Base</span>
             </h1>
-            <p className="text-lg md:text-xl text-[#C0C0C0] max-w-2xl mx-auto">
+            <p className="text-lg md:text-xl text-silver max-w-2xl mx-auto">
               Everything you need to know about publishing with Indie Global Publications.
             </p>
           </div>

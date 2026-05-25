@@ -21,11 +21,11 @@ export default function GlassCard({ title, description, href, icon, badge }: Gla
           style={{ background: 'rgba(0,168,107,0.15)', border: '1px solid rgba(0,168,107,0.25)' }}>
           {icon}
         </div>
-        <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#00A86B] transition-colors duration-300">
+        <h3 className="text-xl font-bold text-white mb-3 group-hover:text-jade transition-colors duration-300">
           {title}
         </h3>
-        <p className="text-[#C0C0C0] text-sm leading-relaxed mb-4">{description}</p>
-        <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#00A86B] group-hover:gap-3 transition-all duration-300">
+        <p className="text-silver text-sm leading-relaxed mb-4">{description}</p>
+        <span className="inline-flex items-center gap-2 text-sm font-semibold text-jade group-hover:gap-3 transition-all duration-300">
           Learn More
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />

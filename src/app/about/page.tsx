@@ -57,7 +57,7 @@ export default function AboutPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Our <span className="brand-gradient-text">Expertise</span>
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-2xl mx-auto leading-relaxed">
+              <p className="text-lg md:text-xl text-silver max-w-2xl mx-auto leading-relaxed">
                 We are a global team of publishing veterans dedicated to bringing professional-grade 
                 services to the independent author community.
               </p>
@@ -75,10 +75,10 @@ export default function AboutPage() {
                       <span className="text-2xl font-serif text-emerald-DEFAULT">{member.name[0]}</span>
                     </div>
                     <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
-                    <p className="text-sm text-[#00A86B] font-medium tracking-widest uppercase mb-4">{member.role}</p>
-                    <p className="text-[#C0C0C0] text-sm leading-relaxed mb-6 flex-1">{member.bio}</p>
+                    <p className="text-sm text-jade font-medium tracking-widest uppercase mb-4">{member.role}</p>
+                    <p className="text-silver text-sm leading-relaxed mb-6 flex-1">{member.bio}</p>
                     <div className="pt-6 border-t border-white/5">
-                      <p className="text-xs text-[#C0C0C0]/50 uppercase tracking-tighter mb-1">Key Expertise</p>
+                      <p className="text-xs text-silver/50 uppercase tracking-tighter mb-1">Key Expertise</p>
                       <p className="text-xs font-semibold text-white">{member.expertise}</p>
                     </div>
                   </div>
@@ -92,7 +92,7 @@ export default function AboutPage() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <AnimatedSection>
               <h2 className="text-3xl font-bold mb-6">Our Mission</h2>
-              <p className="text-[#C0C0C0] text-lg leading-relaxed italic">
+              <p className="text-silver text-lg leading-relaxed italic">
                 "To democratize professional publishing by providing independent authors with the same 
                 calibre of editorial, design, and distribution excellence previously reserved for 
                 major house contracts."

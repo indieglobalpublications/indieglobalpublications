@@ -46,7 +46,7 @@ export default function CoverUploadForm() {
         </div>
         <div>
           <label className="label-field">Cover Assets (300dpi CMYK preferred)</label>
-          <div className="relative border-2 border-dashed border-white/10 rounded-xl p-8 text-center hover:border-[#00A86B]/30 transition-colors cursor-pointer group">
+          <div className="relative border-2 border-dashed border-white/10 rounded-xl p-8 text-center hover:border-jade/30 transition-colors cursor-pointer group">
             <input
               type="file"
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
@@ -54,13 +54,13 @@ export default function CoverUploadForm() {
               accept="image/*"
             />
             <div className="flex flex-col items-center">
-              <svg className="w-10 h-10 text-[#C0C0C0] group-hover:text-[#00A86B] transition-colors mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-10 h-10 text-silver group-hover:text-jade transition-colors mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
               </svg>
-              <p className="text-sm text-[#C0C0C0]">
+              <p className="text-sm text-silver">
                 {file ? `File selected: ${file.name}` : 'Click or drag image assets to upload'}
               </p>
-              <p className="text-xs text-[#C0C0C0]/50 mt-2">WebP, AVIF, JPEG, or PNG (Max 50MB)</p>
+              <p className="text-xs text-silver/50 mt-2">WebP, AVIF, JPEG, or PNG (Max 50MB)</p>
             </div>
           </div>
         </div>
@@ -71,7 +71,7 @@ export default function CoverUploadForm() {
           {status === 'uploading' ? 'Uploading...' : status === 'success' ? 'Submitted Successfully!' : 'Submit Specification'}
         </button>
         {status === 'success' && (
-          <p className="text-sm text-[#00A86B] text-center">Our design team will contact you within 24 hours.</p>
+          <p className="text-sm text-jade text-center">Our design team will contact you within 24 hours.</p>
         )}
       </form>
     </div>

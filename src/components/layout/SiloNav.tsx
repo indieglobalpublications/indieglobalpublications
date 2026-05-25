@@ -27,12 +27,12 @@ export default function SiloNav({ items }: SiloNavProps) {
         {items.map((item, index) => (
           <span key={item.label} className="flex items-center gap-2">
             {index > 0 && (
-              <svg className="w-3 h-3 text-[#C0C0C0]/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <svg className="w-3 h-3 text-silver/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             )}
             {item.href ? (
-              <Link href={item.href} className="text-[#C0C0C0]/70 hover:text-[#00A86B] transition-colors duration-200">
+              <Link href={item.href} className="text-silver/70 hover:text-jade transition-colors duration-200">
                 {item.label}
               </Link>
             ) : (

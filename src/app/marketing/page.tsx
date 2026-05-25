@@ -26,7 +26,7 @@ export default function MarketingHubPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Strategic <span className="emerald-gradient-text">Marketing</span>
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl leading-relaxed">
+              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">
                 Finding your audience shouldn't be a mystery. We provide the tools and strategy 
                 to launch your book with impact and sustain global sales.
               </p>
@@ -44,7 +44,7 @@ export default function MarketingHubPage() {
                   href="/marketing/author-marketing"
                   badge="Global Reach"
                   icon={
-                    <svg className="w-6 h-6 text-[#00A86B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-6 h-6 text-jade" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
                     </svg>

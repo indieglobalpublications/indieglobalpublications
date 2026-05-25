@@ -52,7 +52,7 @@ export default function DistributionHubPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
                 Global <span className="emerald-gradient-text">Distribution</span> Hub
               </h1>
-              <p className="text-lg md:text-xl text-[#C0C0C0] max-w-3xl mx-auto leading-relaxed">
+              <p className="text-lg md:text-xl text-silver max-w-3xl mx-auto leading-relaxed">
                 Your book, everywhere. We bridge the gap between your manuscript and 40,000+ 
                 retailers, wholesalers, and libraries across 150+ countries.
               </p>
@@ -64,7 +64,7 @@ export default function DistributionHubPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <AnimatedSection className="text-center mb-16">
               <h2 className="text-3xl font-bold mb-4">Our Retail Network</h2>
-              <p className="text-[#C0C0C0]">A selection of our major global distribution partners.</p>
+              <p className="text-silver">A selection of our major global distribution partners.</p>
             </AnimatedSection>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -72,26 +72,26 @@ export default function DistributionHubPage() {
                 <AnimatedSection key={retailer.name} delay={index * 50}>
                   <div className="glass-card p-6 text-center h-full flex flex-col justify-center">
                     <h3 className="text-white font-bold mb-2">{retailer.name}</h3>
-                    <p className="text-xs text-[#00A86B] font-medium tracking-widest uppercase">{retailer.reach}</p>
+                    <p className="text-xs text-jade font-medium tracking-widest uppercase">{retailer.reach}</p>
                   </div>
                 </AnimatedSection>
               ))}
             </div>
 
-            <AnimatedSection className="mt-20 glass-card p-10 text-center border-[#00A86B]/20">
+            <AnimatedSection className="mt-20 glass-card p-10 text-center border-jade/20">
               <h3 className="text-2xl font-bold mb-6">Unrivaled Market Access</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
                 <div>
                   <div className="text-4xl font-bold text-white mb-2">150+</div>
-                  <p className="text-sm text-[#C0C0C0]">Countries covered</p>
+                  <p className="text-sm text-silver">Countries covered</p>
                 </div>
                 <div>
                   <div className="text-4xl font-bold text-white mb-2">40k+</div>
-                  <p className="text-sm text-[#C0C0C0]">Retail points</p>
+                  <p className="text-sm text-silver">Retail points</p>
                 </div>
                 <div>
                   <div className="text-4xl font-bold text-white mb-2">24/7</div>
-                  <p className="text-sm text-[#C0C0C0]">Stock availability</p>
+                  <p className="text-sm text-silver">Stock availability</p>
                 </div>
               </div>
             </AnimatedSection>
@@ -102,7 +102,7 @@ export default function DistributionHubPage() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <AnimatedSection>
               <h2 className="text-3xl font-bold mb-6">Ready to reach the world?</h2>
-              <p className="text-[#C0C0C0] mb-10">
+              <p className="text-silver mb-10">
                 Join hundreds of successful independent authors who trust Indie Global Publications 
                 to manage their international distribution and royalty collection.
               </p>

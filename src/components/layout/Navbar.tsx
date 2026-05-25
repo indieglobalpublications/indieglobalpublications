@@ -39,7 +39,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/70 backdrop-blur-2xl border-b border-navy/5 shadow-sm'
+          ? 'bg-espresso/90 backdrop-blur-2xl border-b border-white/10 shadow-lg'
           : 'bg-transparent'
       }`}
     >
@@ -52,7 +52,7 @@ export default function Navbar() {
               alt="Indie Global Publications Logo" 
               width={180} 
               height={60} 
-              className="h-20 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+              className="h-20 w-auto object-contain transition-transform duration-500 group-hover:scale-105 brightness-110"
               priority
             />
           </Link>
@@ -66,7 +66,7 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   className={`px-4 py-2 text-xs font-bold tracking-widest uppercase transition-all duration-300 ${
-                    scrolled ? 'text-navy/60 hover:text-navy' : 'text-navy/40 hover:text-navy'
+                    scrolled ? 'text-silver hover:text-white' : 'text-silver/90 hover:text-white'
                   }`}
                   aria-haspopup={link.children && link.children.length > 0}
                   aria-expanded={activeDropdown === link.label}>
@@ -75,11 +75,11 @@ export default function Navbar() {
 
                 {/* Dropdown */}
                 {link.children && link.children.length > 0 && activeDropdown === link.label && (
-                  <div className="absolute top-full left-0 mt-2 w-64 rounded-2xl border border-navy/5 py-4 z-50 bg-white/95 backdrop-blur-2xl shadow-2xl shadow-navy/5"
+                  <div className="absolute top-full left-0 mt-2 w-64 rounded-2xl border border-white/10 py-4 z-50 bg-espresso/95 backdrop-blur-2xl shadow-2xl shadow-black/40"
                     role="menu">
                     {link.children.map((child) => (
                       <Link key={child.href} href={child.href}
-                        className="flex items-center gap-3 px-6 py-3 text-xs font-bold text-navy/40 hover:text-navy hover:bg-navy/[0.02] transition-all duration-150 uppercase tracking-widest"
+                        className="flex items-center gap-3 px-6 py-3 text-xs font-bold text-silver hover:text-white hover:bg-white/5 transition-all duration-150 uppercase tracking-widest"
                         role="menuitem">
                         <span className="w-1 h-1 rounded-full bg-gold" />
                         {child.label}
@@ -100,7 +100,7 @@ export default function Navbar() {
 
 
           {/* Mobile toggle */}
-          <button className="lg:hidden p-2 rounded-lg text-[#C0C0C0] hover:text-white hover:bg-white/5 transition-all"
+          <button className="lg:hidden p-2 rounded-lg text-silver hover:text-white hover:bg-white/5 transition-all"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}>
@@ -118,13 +118,13 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <div key={link.label}>
                 <Link href={link.href}
-                  className="block px-4 py-3 text-sm font-semibold text-white hover:text-[#00A86B] transition-colors"
+                  className="block px-4 py-3 text-sm font-semibold text-white hover:text-jade transition-colors"
                   onClick={() => setMobileOpen(false)}>
                   {link.label}
                 </Link>
                 {link.children?.map((child) => (
                   <Link key={child.href} href={child.href}
-                    className="block px-8 py-2 text-sm text-[#C0C0C0] hover:text-white transition-colors"
+                    className="block px-8 py-2 text-sm text-silver hover:text-white transition-colors"
                     onClick={() => setMobileOpen(false)}>
                     {child.label}
                   </Link>
