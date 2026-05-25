@@ -65,7 +65,7 @@ export default function StatsBar() {
   return (
     <section className="relative py-20 overflow-hidden" style={{ background: 'linear-gradient(180deg, #0a132a 0%, #101D42 50%, #0a132a 100%)' }}>
       {/* Decorative emerald line */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-16" className="bg-gradient-to-b from-transparent to-jade" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-16 bg-gradient-to-b from-transparent to-jade" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
