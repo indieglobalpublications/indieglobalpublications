@@ -1,9 +1,13 @@
-'use client';
-
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CustomCursor from '@/components/ui/CustomCursor';
 import ContactForm from '@/components/ui/ContactForm';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Editing & Proofreading Services | Indie Global Publications',
+  description: 'Elevate your writing style with our expert editorial tiers: critique, line editing, copyediting, and proofreading.',
+};
 
 export default function EditorialServicePage() {
   return (

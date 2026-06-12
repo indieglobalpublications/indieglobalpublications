@@ -3,6 +3,7 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CustomCursor from '@/components/ui/CustomCursor';
+import ContactForm from '@/components/ui/ContactForm';
 
 export default function ContactPage() {
   return (
@@ -47,24 +48,7 @@ export default function ContactPage() {
             </div>
 
             <div className="relative">
-              <div className="glass-card p-12 md:p-20 border-none relative z-10">
-                <form className="space-y-10">
-                  <div className="space-y-4">
-                    <label className="text-[10px] font-bold tracking-widest uppercase text-slate">Full Name</label>
-                    <input type="text" placeholder="John Doe" className="w-full bg-transparent border-b border-navy/10 py-4 text-xl outline-none focus:border-gold transition-colors placeholder:text-navy/10" />
-                  </div>
-                  <div className="space-y-4">
-                    <label className="text-[10px] font-bold tracking-widest uppercase text-slate">Email Address</label>
-                    <input type="email" placeholder="john@example.com" className="w-full bg-transparent border-b border-navy/10 py-4 text-xl outline-none focus:border-gold transition-colors placeholder:text-navy/10" />
-                  </div>
-                  <div className="space-y-4">
-                    <label className="text-[10px] font-bold tracking-widest uppercase text-slate">Your Vision</label>
-                    <textarea rows={4} placeholder="Tell us about your manuscript..." className="w-full bg-transparent border-b border-navy/10 py-4 text-xl outline-none focus:border-gold transition-colors placeholder:text-navy/10 resize-none" />
-                  </div>
-                  <button type="submit" className="btn-primary w-full py-6 text-lg">Send Inquiry</button>
-                </form>
-              </div>
-              <div className="absolute top-1/2 right-0 w-[120%] h-[120%] bg-gold/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 -z-10" />
+              <ContactForm />
             </div>
           </div>
         </div>

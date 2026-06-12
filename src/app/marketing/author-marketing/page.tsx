@@ -27,7 +27,7 @@ const tiers = [
     ],
     price: '$799',
     priceNote: 'One-time setup',
-    href: '#contact',
+    href: '/contact',
   },
   {
     tier: 'Growth',
@@ -42,7 +42,7 @@ const tiers = [
     ],
     price: '$1,499',
     priceNote: 'Per campaign',
-    href: '#contact',
+    href: '/contact',
     featured: true,
   },
   {
@@ -58,7 +58,7 @@ const tiers = [
     ],
     price: '$2,999',
     priceNote: 'The Works',
-    href: '#contact',
+    href: '/contact',
   },
 ];
 
@@ -91,7 +91,7 @@ export default function MarketingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {tiers.map((tier, index) => (
-                <AnimatedSection key={tier.title} delay={index * 100}>
+                <AnimatedSection key={tier.title} delay={index * 100} className="h-full">
                   <ServiceTierCard {...tier} />
                 </AnimatedSection>
               ))}

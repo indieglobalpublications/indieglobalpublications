@@ -1,10 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  i18n: {
-    locales: ['en', 'en-US', 'en-GB'],
-    defaultLocale: 'en',
-    localeDetection: false,
-  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

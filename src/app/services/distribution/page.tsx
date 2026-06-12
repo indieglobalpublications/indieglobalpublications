@@ -1,9 +1,13 @@
-'use client';
-
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CustomCursor from '@/components/ui/CustomCursor';
 import ContactForm from '@/components/ui/ContactForm';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Global Book Distribution Services | Indie Global Publications',
+  description: 'Reach readers in over 150 countries through our massive retail network including Amazon, Barnes & Noble, and libraries.',
+};
 
 export default function DistributionServicePage() {
   return (

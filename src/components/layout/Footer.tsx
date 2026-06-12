@@ -109,28 +109,38 @@ export default function Footer() {
             <h3 className="text-white font-bold text-base mb-6 tracking-wide">Services</h3>
             <ul className="space-y-3" role="list">
               <li>
-                <Link href="/services/vanity" className="text-gray-400 hover:text-white transition-colors duration-200 text-sm block">
-                  Vanity Publishing
+                <Link href="/services/critique" className="text-gray-400 hover:text-white transition-colors duration-200 text-sm block">
+                  Manuscript Critique
                 </Link>
               </li>
               <li>
                 <Link href="/services/editorial" className="text-gray-400 hover:text-white transition-colors duration-200 text-sm block">
-                  Ghost Writing
+                  Editing & Proofreading
                 </Link>
               </li>
               <li>
-                <Link href="/services/critique" className="text-gray-400 hover:text-white transition-colors duration-200 text-sm block">
-                  Content Creation
+                <Link href="/services/design" className="text-gray-400 hover:text-white transition-colors duration-200 text-sm block">
+                  Cover Design
                 </Link>
               </li>
               <li>
-                <Link href="/services/marketing" className="text-gray-400 hover:text-white transition-colors duration-200 text-sm block">
-                  Promotional Website
+                <Link href="/services/formatting" className="text-gray-400 hover:text-white transition-colors duration-200 text-sm block">
+                  Interior Formatting
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/metadata" className="text-gray-400 hover:text-white transition-colors duration-200 text-sm block">
+                  ISBN & Barcodes
                 </Link>
               </li>
               <li>
                 <Link href="/services/distribution" className="text-gray-400 hover:text-white transition-colors duration-200 text-sm block">
-                  Other
+                  Global Distribution
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/marketing" className="text-gray-400 hover:text-white transition-colors duration-200 text-sm block">
+                  Author Marketing
                 </Link>
               </li>
             </ul>

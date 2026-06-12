@@ -25,23 +25,12 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-espresso/90 backdrop-blur-2xl border-b border-white/10 shadow-lg'
-          : 'bg-transparent'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-parchment/95 backdrop-blur-2xl border-b border-navy/5 shadow-md transition-all duration-300"
     >
       <nav className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10" aria-label="Main navigation">
         <div className="flex items-center justify-between h-24 py-4">
@@ -52,7 +41,7 @@ export default function Navbar() {
               alt="Indie Global Publications Logo" 
               width={180} 
               height={60} 
-              className="h-20 w-auto object-contain transition-transform duration-500 group-hover:scale-105 brightness-110"
+              className="h-20 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
               priority
             />
           </Link>
@@ -65,9 +54,7 @@ export default function Navbar() {
                 onMouseLeave={() => setActiveDropdown(null)}>
                 <Link
                   href={link.href}
-                  className={`px-4 py-2 text-xs font-bold tracking-widest uppercase transition-all duration-300 ${
-                    scrolled ? 'text-silver hover:text-white' : 'text-silver/90 hover:text-white'
-                  }`}
+                  className="px-4 py-2 text-xs font-bold tracking-widest uppercase transition-all duration-300 text-navy/85 hover:text-gold"
                   aria-haspopup={link.children && link.children.length > 0}
                   aria-expanded={activeDropdown === link.label}>
                   {link.label}
@@ -75,11 +62,11 @@ export default function Navbar() {
 
                 {/* Dropdown */}
                 {link.children && link.children.length > 0 && activeDropdown === link.label && (
-                  <div className="absolute top-full left-0 mt-2 w-64 rounded-2xl border border-white/10 py-4 z-50 bg-espresso/95 backdrop-blur-2xl shadow-2xl shadow-black/40"
+                  <div className="absolute top-full left-0 mt-2 w-64 rounded-2xl border border-navy/5 py-4 z-50 bg-parchment/95 backdrop-blur-2xl shadow-2xl shadow-navy/5"
                     role="menu">
                     {link.children.map((child) => (
                       <Link key={child.href} href={child.href}
-                        className="flex items-center gap-3 px-6 py-3 text-xs font-bold text-silver hover:text-white hover:bg-white/5 transition-all duration-150 uppercase tracking-widest"
+                        className="flex items-center gap-3 px-6 py-3 text-xs font-bold text-navy/80 hover:text-gold hover:bg-navy/5 transition-all duration-150 uppercase tracking-widest"
                         role="menuitem">
                         <span className="w-1 h-1 rounded-full bg-gold" />
                         {child.label}
@@ -98,9 +85,8 @@ export default function Navbar() {
             </Link>
           </div>
 
-
           {/* Mobile toggle */}
-          <button className="lg:hidden p-2 rounded-lg text-silver hover:text-white hover:bg-white/5 transition-all"
+          <button className="lg:hidden p-2 rounded-lg text-navy hover:bg-navy/5 transition-all"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}>
@@ -114,17 +100,17 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {mobileOpen && (
-          <div className="lg:hidden py-4 border-t border-white/10">
+          <div className="lg:hidden py-4 border-t border-navy/5">
             {navLinks.map((link) => (
               <div key={link.label}>
                 <Link href={link.href}
-                  className="block px-4 py-3 text-sm font-semibold text-white hover:text-jade transition-colors"
+                  className="block px-4 py-3 text-sm font-semibold text-navy hover:text-gold transition-colors"
                   onClick={() => setMobileOpen(false)}>
                   {link.label}
                 </Link>
                 {link.children?.map((child) => (
                   <Link key={child.href} href={child.href}
-                    className="block px-8 py-2 text-sm text-silver hover:text-white transition-colors"
+                    className="block px-8 py-2 text-sm text-navy/70 hover:text-gold transition-colors"
                     onClick={() => setMobileOpen(false)}>
                     {child.label}
                   </Link>

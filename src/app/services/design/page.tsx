@@ -1,9 +1,13 @@
-'use client';
-
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CustomCursor from '@/components/ui/CustomCursor';
 import ContactForm from '@/components/ui/ContactForm';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Bespoke Cover Design Services | Indie Global Publications',
+  description: 'We create visual narratives that command attention. Custom book cover design tailored to your genre.',
+};
 
 export default function DesignServicePage() {
   return (

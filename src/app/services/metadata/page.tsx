@@ -1,9 +1,13 @@
-'use client';
-
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CustomCursor from '@/components/ui/CustomCursor';
 import ContactForm from '@/components/ui/ContactForm';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'ISBN & Metadata Registration Services | Indie Global Publications',
+  description: 'The technical backbone of your book. We handle the registrations, barcodes, and metadata data optimization for global discoverability.',
+};
 
 export default function MetadataServicePage() {
   return (

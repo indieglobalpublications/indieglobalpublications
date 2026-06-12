@@ -1,9 +1,13 @@
-'use client';
-
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CustomCursor from '@/components/ui/CustomCursor';
 import ContactForm from '@/components/ui/ContactForm';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Interior Book Formatting & Typesetting | Indie Global Publications',
+  description: 'Precision engineering for your text. We ensure your book looks flawless on every device and in print.',
+};
 
 export default function FormattingServicePage() {
   return (

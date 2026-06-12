@@ -39,8 +39,8 @@ export default function ServiceFAQ({ items = faqs }: ServiceFAQProps) {
         <div className="flex flex-col lg:flex-row gap-32">
           <div className="lg:w-1/3">
             <span className="section-tag mb-8">Clarity</span>
-            <h2 className="text-6xl md:text-8xl font-semibold mb-10">
-              Common <br />
+            <h2 className="text-4xl sm:text-5xl md:text-7xl font-semibold mb-6 md:mb-10 leading-tight text-balance">
+              Common <br className="hidden sm:inline" />
               <span className="gold-gradient-text italic">Inquiries</span>
             </h2>
             <p className="text-xl text-slate font-light leading-relaxed mb-12">

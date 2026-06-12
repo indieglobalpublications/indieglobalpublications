@@ -133,6 +133,27 @@ h1, h2, h3, h4, h5, h6 {
   .navy-gradient {
     background: radial-gradient(circle at center, var(--color-navy-light), var(--color-navy));
   }
+
+  .emerald-gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #00d488 0%, #00A86B 100%);
+  }
+
+  .service-badge {
+    @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-jade/10 text-jade border border-jade/20;
+  }
+
+  .page-hero {
+    @apply relative overflow-hidden pt-44 pb-28 text-white border-b border-white/5 bg-gradient-to-br from-espresso-light via-espresso to-espresso-dark;
+  }
+
+  .page-hero h1 {
+    color: var(--color-white) !important;
+  }
+
+  .page-hero p {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
 }
 
 @layer utilities {

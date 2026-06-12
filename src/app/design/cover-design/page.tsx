@@ -104,7 +104,7 @@ export default function CoverDesignPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
               {tiers.map((tier, index) => (
-                <AnimatedSection key={tier.title} delay={index * 100}>
+                <AnimatedSection key={tier.title} delay={index * 100} className="h-full">
                   <ServiceTierCard {...tier} />
                 </AnimatedSection>
               ))}

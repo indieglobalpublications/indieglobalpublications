@@ -7,7 +7,7 @@ const TrustBar = () => {
     { name: 'Amazon KDP', icon: 'A' },
     { name: 'IngramSpark', icon: 'I' },
     { name: 'Barnes & Noble', icon: 'B' },
-    { name: 'Apple Books', icon: '' },
+    { name: 'Apple Books', icon: 'A' },
     { name: 'Google Play', icon: 'G' },
   ];
 

@@ -1,9 +1,13 @@
-'use client';
-
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CustomCursor from '@/components/ui/CustomCursor';
 import ContactForm from '@/components/ui/ContactForm';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Author Marketing & Branding Services | Indie Global Publications',
+  description: 'We help you build an author brand that resonates. Visual identity, launch strategy, and social media promotion tools.',
+};
 
 export default function MarketingServicePage() {
   return (

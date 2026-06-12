@@ -28,7 +28,7 @@ const tiers = [
     ],
     price: '$499',
     priceNote: 'up to 50k words',
-    href: '#contact',
+    href: '/contact',
   },
   {
     tier: 'Pro',
@@ -43,7 +43,7 @@ const tiers = [
     ],
     price: '$899',
     priceNote: 'up to 80k words',
-    href: '#contact',
+    href: '/contact',
     featured: true,
   },
   {
@@ -59,7 +59,7 @@ const tiers = [
     ],
     price: '$1,499',
     priceNote: 'up to 100k words',
-    href: '#contact',
+    href: '/contact',
   },
 ];
 
@@ -107,7 +107,7 @@ export default function ManuscriptCritiquePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {tiers.map((tier, index) => (
-                <AnimatedSection key={tier.title} delay={index * 100}>
+                <AnimatedSection key={tier.title} delay={index * 100} className="h-full">
                   <ServiceTierCard {...tier} />
                 </AnimatedSection>
               ))}

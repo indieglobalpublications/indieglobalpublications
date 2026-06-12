@@ -1,9 +1,13 @@
-'use client';
-
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CustomCursor from '@/components/ui/CustomCursor';
 import ContactForm from '@/components/ui/ContactForm';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Manuscript Critique Services | Structural Book Analysis | Indie Global Publications',
+  description: 'A professional high-level evaluation of your manuscript\'s strengths, weaknesses, and market potential.',
+};
 
 export default function CritiqueServicePage() {
   return (

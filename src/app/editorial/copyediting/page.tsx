@@ -28,7 +28,7 @@ const tiers = [
     ],
     price: '$0.015',
     priceNote: 'per word',
-    href: '#contact',
+    href: '/contact',
   },
   {
     tier: 'Premium',
@@ -43,7 +43,7 @@ const tiers = [
     ],
     price: '$0.022',
     priceNote: 'per word',
-    href: '#contact',
+    href: '/contact',
     featured: true,
   },
 ];
@@ -88,7 +88,7 @@ export default function CopyeditingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
               {tiers.map((tier, index) => (
-                <AnimatedSection key={tier.title} delay={index * 100}>
+                <AnimatedSection key={tier.title} delay={index * 100} className="h-full">
                   <ServiceTierCard {...tier} />
                 </AnimatedSection>
               ))}

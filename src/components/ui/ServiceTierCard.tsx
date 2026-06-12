@@ -23,7 +23,7 @@ export default function ServiceTierCard({
 }: ServiceTierCardProps) {
   return (
     <div
-      className={`glass-card p-8 relative overflow-hidden flex flex-col ${
+      className={`glass-card p-8 relative overflow-hidden flex flex-col h-full ${
         featured ? 'border-jade/40 ring-1 ring-jade/20' : ''
       }`}
     >
