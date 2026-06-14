@@ -14,14 +14,33 @@ export default function GetInTouchSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          formType: 'get-in-touch',
+          ...formData,
+        }),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.error || 'Failed to submit message.');
+      }
+
       setIsSubmitted(true);
-    }, 1200);
+    } catch (error: any) {
+      console.error(error);
+      alert(error.message || 'Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -43,7 +62,9 @@ export default function GetInTouchSection() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                 </div>
-                <span className="text-base font-medium text-gray-700 hover:text-black transition-colors">+1 347 973 4094</span>
+                <a href="tel:+13214476655" className="text-base font-medium text-gray-700 hover:text-black transition-colors">
+                  +1 (321) 447-6655
+                </a>
               </div>
 
               {/* Email */}
@@ -64,7 +85,7 @@ export default function GetInTouchSection() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                 </div>
-                <span className="text-base font-medium text-gray-700">Astoria, NY 11105 USA</span>
+                <span className="text-base font-medium text-gray-700">7901 4th St N STE 24234, St. Petersburg, FL 33702 USA</span>
               </div>
 
               {/* Address UK */}

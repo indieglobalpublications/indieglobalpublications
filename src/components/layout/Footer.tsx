@@ -157,7 +157,7 @@ export default function Footer() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <span>5174 McGinnis Ferry Rd STE: 240 Alpharetta, GA 30005</span>
+                <span>7901 4th St N STE 24234, St. Petersburg, FL 33702</span>
               </div>
 
               {/* Phone */}
@@ -165,8 +165,8 @@ export default function Footer() {
                 <svg className="w-5 h-5 text-gray-500 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
-                <a href="tel:+16072003718" className="hover:text-white transition-colors">
-                  +1 (607) 200-3718
+                <a href="tel:+13214476655" className="hover:text-white transition-colors">
+                  +1 (321) 447-6655
                 </a>
               </div>
 
@@ -185,9 +185,22 @@ export default function Footer() {
 
         </div>
 
-        {/* Copyright Centered */}
-        <div className="text-center pt-8 text-gray-500 text-sm font-light">
-          Copyright © 2026 <span className="text-gray-400 hover:text-white transition-colors duration-300 font-normal">Indie Global Publications</span>. All rights reserved.
+        {/* Copyright and Legal Links */}
+        <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm font-light">
+          <div>
+            Copyright © 2026 <span className="text-gray-400 hover:text-white transition-colors duration-300 font-normal">Indie Global Publications</span>. All rights reserved.
+          </div>
+          <div className="flex flex-wrap justify-center gap-6">
+            <Link href="/terms-and-condition" className="hover:text-white transition-colors">
+              Terms & Conditions
+            </Link>
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/refund-policy" className="hover:text-white transition-colors">
+              Refund Policy
+            </Link>
+          </div>
         </div>
 
       </div>

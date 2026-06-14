@@ -27,12 +27,26 @@ export default function ContactForm() {
     setError('');
     setIsSubmitting(true);
 
-    // Mock API submission with delay
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1200));
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          formType: 'contact-page',
+          ...formData,
+        }),
+      });
+
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.error || 'Failed to submit inquiry.');
+      }
+
       setSubmitted(true);
-    } catch (err) {
-      setError('Something went wrong. Please try again.');
+    } catch (err: any) {
+      setError(err.message || 'Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
