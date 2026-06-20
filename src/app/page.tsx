@@ -77,14 +77,14 @@ export default function Home() {
         </section>
 
         {/* Trust Bar */}
-        <section className="py-20 border-y border-navy/[0.03]">
+        <section className="py-12 border-y border-navy/[0.03]">
           <TrustBar />
         </section>
 
         {/* Core Services Overview */}
-        <section className="py-40 relative">
+        <section className="py-20 relative">
           <div className="container mx-auto px-6">
-            <div className="flex flex-col items-start mb-32 max-w-4xl">
+            <div className="flex flex-col items-start mb-16 max-w-4xl">
               <span className="section-tag mb-8">Service Excellence</span>
               <h2 className="text-6xl md:text-8xl font-semibold mb-10 leading-tight">
                 Refined Publishing <br />
@@ -143,7 +143,7 @@ export default function Home() {
         </section>
 
         {/* Global Reach Section */}
-        <section className="py-40 bg-navy text-white relative overflow-hidden bg-noise">
+        <section className="py-20 bg-navy text-white relative overflow-hidden bg-noise">
           <div className="absolute inset-0 opacity-5 pointer-events-none">
             <svg className="w-full h-full" viewBox="0 0 1000 500">
               <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -153,7 +153,7 @@ export default function Home() {
             </svg>
           </div>
           <div className="container mx-auto px-6 relative z-10">
-            <div className="flex flex-col items-center text-center mb-32">
+            <div className="flex flex-col items-center text-center mb-16">
               <span className="section-tag bg-white/5 text-gold border-white/10 mb-8">Unrivaled Scale</span>
               <h2 className="text-6xl md:text-8xl font-semibold mb-12">
                 A Presence Without <br />
@@ -182,19 +182,19 @@ export default function Home() {
         </section>
 
         {/* The Process */}
-        <section className="py-40 bg-white/50 bg-noise border-y border-navy/[0.03]">
+        <section className="py-4 bg-white/50 bg-noise border-y border-navy/[0.03]">
           <ProcessSection />
         </section>
 
         {/* Featured Work / Bookshelf */}
-        <section className="py-40">
+        <section className="py-0">
           <Bookshelf />
         </section>
 
         {/* Testimonials */}
-        <section className="py-40 bg-white border-y border-navy/[0.03] relative overflow-hidden bg-noise">
+        <section className="py-20 bg-white border-y border-navy/[0.03] relative overflow-hidden bg-noise">
           <div className="container mx-auto px-6 relative z-10">
-            <div className="grid lg:grid-cols-2 gap-32 items-center">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
                 <span className="section-tag mb-12">Author Voices</span>
                 <h2 className="text-6xl md:text-8xl font-semibold mb-12 text-navy italic">
@@ -227,13 +227,13 @@ export default function Home() {
         <ServiceFAQ />
 
         {/* Final CTA */}
-        <section className="py-60 text-center relative overflow-hidden">
+        <section className="py-28 text-center relative overflow-hidden">
           <div className="container mx-auto px-6 relative z-10">
             <h2 className="text-7xl md:text-9xl font-semibold mb-12 text-navy">
               Ready to <br />
               <span className="gold-gradient-text italic">Make History?</span>
             </h2>
-            <p className="text-2xl text-slate max-w-3xl mx-auto mb-20 font-light leading-relaxed">
+            <p className="text-2xl text-slate max-w-3xl mx-auto mb-12 font-light leading-relaxed">
               Your manuscript is a legacy in waiting. Let’s build it together.
             </p>
             <button className="btn-primary text-lg px-16 py-7">

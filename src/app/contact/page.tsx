@@ -29,7 +29,7 @@ export default function ContactPage() {
               <div className="space-y-12">
                 <div>
                   <h3 className="text-sm font-bold tracking-[0.2em] uppercase text-gold mb-4">Inquiries</h3>
-                  <p className="text-2xl font-light text-navy">hello@indieglobal.pub</p>
+                  <p className="text-2xl font-light text-navy">info@indieglobalpublications.com</p>
                 </div>
                 <div>
                   <h3 className="text-sm font-bold tracking-[0.2em] uppercase text-gold mb-4">Location</h3>
@@ -37,11 +37,15 @@ export default function ContactPage() {
                 </div>
                 <div className="pt-10">
                   <div className="flex gap-8">
-                    {['Twitter', 'LinkedIn', 'Instagram'].map(social => (
-                      <a key={social} href="#" className="text-xs font-bold tracking-widest uppercase text-navy/40 hover:text-gold transition-colors">
-                        {social}
-                      </a>
-                    ))}
+                    <a href="https://x.com/Indieglobal19" target="_blank" rel="noopener noreferrer" className="text-xs font-bold tracking-widest uppercase text-navy/40 hover:text-gold transition-colors">
+                      Twitter
+                    </a>
+                    <a href="https://www.instagram.com/indieglobalpublications?igsh=MXRxZ2hvandma2pxNw==" target="_blank" rel="noopener noreferrer" className="text-xs font-bold tracking-widest uppercase text-navy/40 hover:text-gold transition-colors">
+                      Instagram
+                    </a>
+                    <a href="https://www.facebook.com/share/1FVXigAf9q/" target="_blank" rel="noopener noreferrer" className="text-xs font-bold tracking-widest uppercase text-navy/40 hover:text-gold transition-colors">
+                      Facebook
+                    </a>
                   </div>
                 </div>
               </div>

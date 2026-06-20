@@ -54,7 +54,7 @@ export function getOrganizationSchema() {
     ],
     contactPoint: {
       '@type': 'ContactPoint',
-      email: 'hello@indieglobalpublications.com',
+      email: 'info@indieglobalpublications.com',
       contactType: 'customer service',
     },
   };
