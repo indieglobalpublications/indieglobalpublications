@@ -5,7 +5,7 @@
 :root {
   --font-body: 'Outfit', system-ui, sans-serif;
   --font-heading: 'Cormorant Garamond', serif;
-  
+
   /* Minimalist Sophistication Palette */
   --color-navy: #0A1128;
   --color-navy-light: #1C2541;
@@ -36,7 +36,12 @@ body {
   line-height: 1.7;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   color: var(--color-navy);
   font-weight: 600;
@@ -52,9 +57,11 @@ h1, h2, h3, h4, h5, h6 {
   ::-webkit-scrollbar {
     width: 4px;
   }
+
   ::-webkit-scrollbar-track {
     background: var(--color-parchment);
   }
+
   ::-webkit-scrollbar-thumb {
     background: var(--color-slate);
     border-radius: 10px;
@@ -69,7 +76,7 @@ h1, h2, h3, h4, h5, h6 {
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
     will-change: transform;
   }
-  
+
   .glass-card-blur {
     @apply backdrop-blur-md;
   }
@@ -163,7 +170,7 @@ h1, h2, h3, h4, h5, h6 {
     backface-visibility: hidden;
     perspective: 1000px;
   }
-  
+
   .noise-overlay {
     position: fixed;
     inset: 0;
@@ -212,4 +219,26 @@ h1, h2, h3, h4, h5, h6 {
   to {
     stroke-dashoffset: 0;
   }
+}
+
+/* ── Floating Books ───────────────────────────────────────────────── */
+@keyframes floatBook {
+  0% {
+    transform: translateY(0px) rotate(var(--rot-start, -8deg));
+  }
+
+  50% {
+    transform: translateY(-22px) rotate(var(--rot-end, 8deg));
+  }
+
+  100% {
+    transform: translateY(0px) rotate(var(--rot-start, -8deg));
+  }
+}
+
+.floating-book {
+  animation: floatBook var(--dur, 8s) ease-in-out infinite;
+  animation-duration: inherit;
+  animation-delay: inherit;
+  will-change: transform;
 }

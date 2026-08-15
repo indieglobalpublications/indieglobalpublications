@@ -34,7 +34,7 @@ export default function ServiceFAQ({ items = faqs }: ServiceFAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="py-40 bg-parchment relative overflow-hidden bg-noise">
+    <section id="faq" className="py-20 bg-parchment relative overflow-hidden bg-noise">
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col lg:flex-row gap-32">
           <div className="lg:w-1/3">

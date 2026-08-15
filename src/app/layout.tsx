@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Outfit, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
+import ChatWidget from '@/components/ui/ChatWidget';
+import PopupForm from '@/components/ui/PopupForm';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -72,6 +74,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`bg-parchment text-navy font-sans antialiased ${outfit.variable} ${cormorantGaramond.variable}`}>
         <div className="noise-overlay" />
         {children}
+        <ChatWidget />
+        <PopupForm />
       </body>
     </html>
   );

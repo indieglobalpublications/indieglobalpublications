@@ -23,7 +23,7 @@ export default function MarketingHubPage() {
             <SiloNav items={[{ label: 'Home', href: '/' }, { label: 'Marketing' }]} />
             
             <AnimatedSection>
-              <h1 className="text-4xl md:text-6xl font-bold mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6">
                 Strategic <span className="emerald-gradient-text">Marketing</span>
               </h1>
               <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">

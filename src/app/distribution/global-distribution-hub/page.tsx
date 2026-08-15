@@ -49,7 +49,7 @@ export default function DistributionHubPage() {
             <SiloNav items={[{ label: 'Home', href: '/' }, { label: 'Distribution' }]} />
             
             <AnimatedSection>
-              <h1 className="text-4xl md:text-6xl font-bold mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6">
                 Global <span className="emerald-gradient-text">Distribution</span> Hub
               </h1>
               <p className="text-lg md:text-xl text-silver max-w-3xl mx-auto leading-relaxed">

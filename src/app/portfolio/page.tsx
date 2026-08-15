@@ -7,10 +7,13 @@ import Image from 'next/image';
 
 export default function PortfolioPage() {
   const works = [
-    { title: 'The Silent Horizon', category: 'Fiction', author: 'Elena Rossi', cover: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=800' },
-    { title: 'Beyond the Void', category: 'Sci-Fi', author: 'Marcus Vane', cover: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&q=80&w=800' },
-    { title: 'Echoes of Time', category: 'Mystery', author: 'Sarah J. Williams', cover: 'https://images.unsplash.com/photo-1589998059171-988d887df646?auto=format&fit=crop&q=80&w=800' },
-    { title: 'Stellar Drift', category: 'Sci-Fi', author: 'James Robert', cover: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&q=80&w=800' },
+    { title: 'Pack Rivers', category: 'Fiction / Novel', author: 'Bianca Griso', cover: '/img/1.jpg' },
+    { title: 'The Thoughts of a Beautiful Soul', category: 'Inspirational Poetry', author: 'Le\'Treon S. Clea', cover: '/img/2.jpg' },
+    { title: 'My 365 Days', category: 'Historical Memoir', author: 'John Quintrell', cover: '/img/3.jpg' },
+    { title: 'Nemesis', category: 'Action Thriller', author: 'John Miles', cover: '/img/4.jpg' },
+    { title: '100 Names of God', category: 'Daily Devotional', author: 'Christopher D. Hudson', cover: '/img/5.jpg' },
+    { title: 'The Silent Echo', category: 'Mystery / Suspense', author: 'Elena Vance', cover: '/img/6.jpg' },
+    { title: 'Stellar Horizon', category: 'Sci-Fi / Space', author: 'Marcus Chen', cover: '/img/7.jpg' },
   ];
 
   return (
@@ -21,7 +24,7 @@ export default function PortfolioPage() {
         <div className="container mx-auto px-6">
           <header className="mb-32 text-center max-w-4xl mx-auto">
             <span className="section-tag mb-8">Featured Work</span>
-            <h1 className="text-7xl md:text-9xl font-semibold mb-10 leading-tight">
+            <h1 className="text-5xl sm:text-7xl md:text-9xl font-semibold mb-10 leading-tight">
               A Collection of <br />
               <span className="brand-gradient-text italic">Masterpieces</span>
             </h1>
@@ -39,9 +42,10 @@ export default function PortfolioPage() {
                     src={work.cover}
                     alt={work.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-1000 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-10 text-center backdrop-blur-sm">
+                  <div className="absolute inset-0 bg-navy/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center p-10 text-center backdrop-blur-sm">
                     <div>
                       <p className="text-gold text-xs font-bold tracking-widest uppercase mb-4">{work.category}</p>
                       <h3 className="text-3xl font-semibold text-white mb-4 leading-tight">{work.title}</h3>

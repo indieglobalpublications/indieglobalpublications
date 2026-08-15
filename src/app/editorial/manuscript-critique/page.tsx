@@ -92,7 +92,7 @@ export default function ManuscriptCritiquePage() {
             ]} />
             
             <AnimatedSection>
-              <h1 className="text-4xl md:text-6xl font-bold mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6">
                 Manuscript <span className="emerald-gradient-text">Critique</span>
               </h1>
               <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">

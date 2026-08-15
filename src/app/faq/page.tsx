@@ -43,7 +43,7 @@ export default function FAQPage() {
         <section className="page-hero pt-32 pb-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <SiloNav items={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]} />
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6">
               Knowledge <span className="emerald-gradient-text">Base</span>
             </h1>
             <p className="text-lg md:text-xl text-silver max-w-2xl mx-auto">

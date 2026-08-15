@@ -20,7 +20,7 @@ export default function RefundPolicyPage() {
         <div className="container mx-auto px-6 max-w-4xl">
           <header className="mb-16">
             <span className="section-tag mb-8">Legal</span>
-            <h1 className="text-6xl md:text-8xl font-semibold mb-8 leading-tight">
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-semibold mb-8 leading-tight">
               Refund <br />
               <span className="gold-gradient-text italic">Policy</span>
             </h1>

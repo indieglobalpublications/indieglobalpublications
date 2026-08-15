@@ -16,7 +16,7 @@ export default function ContactPage() {
             <div>
               <header className="mb-20">
                 <span className="section-tag mb-8">Get in Touch</span>
-                <h1 className="text-7xl md:text-9xl font-semibold mb-10 leading-tight">
+                <h1 className="text-5xl sm:text-7xl md:text-9xl font-semibold mb-10 leading-tight">
                   Let's Begin Your <br />
                   <span className="brand-gradient-text italic">Legacy</span>
                 </h1>

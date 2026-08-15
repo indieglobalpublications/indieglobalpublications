@@ -54,7 +54,7 @@ export default function AboutPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <SiloNav items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
             <AnimatedSection>
-              <h1 className="text-4xl md:text-6xl font-bold mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6">
                 Our <span className="brand-gradient-text">Expertise</span>
               </h1>
               <p className="text-lg md:text-xl text-silver max-w-2xl mx-auto leading-relaxed">

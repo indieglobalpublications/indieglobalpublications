@@ -1,12 +1,14 @@
 'use client';
 
 import React, { useRef } from 'react';
+import Image from 'next/image';
 
 const books = [
   {
     title: 'Pack Rivers',
     author: 'Bianca Griso',
     category: 'Fiction / Novel',
+    cover: '/img/1.jpg',
     gradient: 'from-[#0B1E26] via-[#17303A] to-[#0A1A22]',
     accentColor: 'silver',
     borderColor: 'border-silver/20',
@@ -21,6 +23,7 @@ const books = [
     title: 'The Thoughts of a Beautiful Soul',
     author: 'Le\'Treon S. Clea',
     category: 'Inspirational Poetry',
+    cover: '/img/2.jpg',
     gradient: 'from-[#181125] via-[#241D35] to-[#100B1B]',
     accentColor: 'gold',
     borderColor: 'border-gold/20',
@@ -35,6 +38,7 @@ const books = [
     title: 'My 365 Days',
     author: 'John Quintrell',
     category: 'Historical Memoir',
+    cover: '/img/3.jpg',
     gradient: 'from-[#2E3628] via-[#434F3A] to-[#1E241A]',
     accentColor: 'white',
     borderColor: 'border-white/10',
@@ -49,6 +53,7 @@ const books = [
     title: 'Nemesis',
     author: 'John Miles',
     category: 'Action Thriller',
+    cover: '/img/4.jpg',
     gradient: 'from-[#4A150F] via-[#330F0A] to-[#1C0805]',
     accentColor: 'gold',
     borderColor: 'border-gold/20',
@@ -63,6 +68,7 @@ const books = [
     title: '100 Names of God',
     author: 'Christopher D. Hudson',
     category: 'Daily Devotional',
+    cover: '/img/5.jpg',
     gradient: 'from-[#1E2E4A] via-[#2F4468] to-[#141F32]',
     accentColor: 'gold',
     borderColor: 'border-gold/20',
@@ -77,6 +83,7 @@ const books = [
     title: 'The Silent Echo',
     author: 'Elena Vance',
     category: 'Mystery / Suspense',
+    cover: '/img/6.jpg',
     gradient: 'from-[#3D0A24] via-[#541235] to-[#250516]',
     accentColor: 'silver',
     borderColor: 'border-silver/20',
@@ -91,6 +98,7 @@ const books = [
     title: 'Stellar Horizon',
     author: 'Marcus Chen',
     category: 'Sci-Fi / Space',
+    cover: '/img/7.jpg',
     gradient: 'from-[#0F1026] via-[#1D1E42] to-[#0A0A19]',
     accentColor: 'white',
     borderColor: 'border-white/10',
@@ -176,36 +184,45 @@ export default function Bookshelf() {
                 className="w-[280px] shrink-0 snap-center group cursor-pointer performance-safe transition-all duration-300"
               >
                 {/* Book Model Container */}
-                <div className={`relative aspect-[2/3] w-full rounded-r-xl overflow-hidden bg-gradient-to-b ${book.gradient} border-y border-r border-white/10 transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-[0_20px_50px_rgba(212,175,55,0.15)] shadow-xl`}>
+                <div className="relative aspect-[2/3] w-full rounded-r-xl overflow-hidden bg-espresso border-y border-r border-white/10 transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-[0_20px_50px_rgba(212,175,55,0.15)] shadow-xl">
+                  
+                  {/* Book Cover Image */}
+                  <Image
+                    src={book.cover}
+                    alt={book.title}
+                    fill
+                    sizes="280px"
+                    className="object-cover"
+                  />
                   
                   {/* Spine shadow overlay */}
                   <div className="absolute top-0 left-0 bottom-0 w-4 bg-gradient-to-r from-black/40 to-transparent z-20 pointer-events-none" />
                   
-                  {/* Inner Elegant Border */}
-                  <div className={`absolute inset-3 border ${book.borderColor} rounded flex flex-col justify-between p-5 z-10`}>
+                  {/* Hover Overlay displaying Title, Category, Author */}
+                  <div className="absolute inset-0 bg-navy/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-6 z-10 backdrop-blur-sm text-center">
                     
                     {/* Top Section: Category & Ornament */}
-                    <div className="text-center space-y-3">
-                      <span className={`text-[9px] font-bold uppercase tracking-[0.25em] ${book.textColor} block opacity-60`}>
+                    <div className="text-center space-y-3 mt-4">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold block">
                         {book.category}
                       </span>
-                      <div className={book.textColor}>
+                      <div className="text-gold">
                         {book.ornament}
                       </div>
                     </div>
 
                     {/* Middle Section: Elegant Title */}
                     <div className="text-center px-1 my-auto">
-                      <h3 className={`font-serif text-lg md:text-xl font-bold uppercase leading-snug tracking-wide ${book.textColor}`}>
+                      <h3 className="font-serif text-lg md:text-xl font-bold uppercase leading-snug tracking-wide text-white">
                         {book.title}
                       </h3>
                     </div>
 
                     {/* Bottom Section: Author Tag */}
                     <div className="text-center">
-                      <div className="w-8 h-[1px] bg-white/10 mx-auto mb-3" />
-                      <p className="text-[10px] font-sans font-medium uppercase tracking-[0.15em] text-white/50 group-hover:text-white/80 transition-colors">
-                        {book.author}
+                      <div className="w-8 h-[1px] bg-white/20 mx-auto mb-3" />
+                      <p className="text-[11px] font-sans font-medium uppercase tracking-[0.15em] text-white/70">
+                        by {book.author}
                       </p>
                     </div>
 
@@ -213,8 +230,6 @@ export default function Bookshelf() {
 
                   {/* High Gloss overlay */}
                   <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/15 opacity-60 pointer-events-none z-20" />
-                  <div className="absolute inset-0 bg-black/10 group-hover:opacity-0 transition-opacity duration-300 z-10" />
-
                 </div>
               </div>
             ))}

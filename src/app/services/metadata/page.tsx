@@ -18,7 +18,7 @@ export default function MetadataServicePage() {
         <div className="container mx-auto px-6">
           <header className="mb-32 max-w-4xl">
             <span className="section-tag mb-8">Service Deep-Dive</span>
-            <h1 className="text-7xl md:text-9xl font-semibold mb-10 leading-tight">
+            <h1 className="text-5xl sm:text-7xl md:text-9xl font-semibold mb-10 leading-tight">
               ISBN & <br />
               <span className="gold-gradient-text italic">Metadata</span>
             </h1>
