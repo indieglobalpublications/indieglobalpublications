@@ -61,7 +61,7 @@ export default function ChatWidget() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Widget-API-Key': 'sk_indie_global_lkjA39u4HiKNKqh1xiLh9A',
+          'X-Widget-API-Key': 'sk_indie_global_live',
         },
         body: JSON.stringify({
           bot_id: BOT_ID,
