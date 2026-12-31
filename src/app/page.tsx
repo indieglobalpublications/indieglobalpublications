@@ -95,17 +95,17 @@ export default function Home() {
                     <span className="brand-gradient-text">for the Modern Author</span>
                   </h2>
                   <p className="type-body text-slate font-light max-w-2xl">
-                    We provide the structural integrity and creative brilliance 
+                    We provide the structural integrity and creative brilliance
                     required to transform your work into a timeless artifact.
                   </p>
                 </div>
                 <div className="lg:col-span-4 flex justify-center lg:justify-end">
-                  <Image 
-                    src="/img/igp_layout.png" 
-                    alt="Indie Global Publications Layout & Formatting" 
-                    width={280} 
-                    height={280} 
-                    className="w-full max-w-[220px] h-auto object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500 rounded-2xl border border-navy/5 bg-white p-2" 
+                  <Image
+                    src="/img/igp_layout.png"
+                    alt="Indie Global Publications Layout & Formatting"
+                    width={280}
+                    height={280}
+                    className="w-full max-w-[220px] h-auto object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500 rounded-2xl border border-navy/5 bg-white p-2"
                   />
                 </div>
               </div>
@@ -135,12 +135,12 @@ export default function Home() {
                 <div key={service.title} className="group glass-card p-6 rounded-2xl border border-navy/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
                   <div>
                     <div className="mb-4 overflow-hidden rounded-xl bg-parchment p-3 border border-navy/5">
-                      <Image 
-                        src={service.img} 
-                        alt={service.title} 
-                        width={260} 
-                        height={160} 
-                        className="w-full h-32 object-contain group-hover:scale-105 transition-transform duration-500" 
+                      <Image
+                        src={service.img}
+                        alt={service.title}
+                        width={260}
+                        height={160}
+                        className="w-full h-32 object-contain group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
                     <span className="text-[11px] font-bold tracking-widest text-navy uppercase mb-2 block opacity-80">{service.tag}</span>
@@ -160,11 +160,11 @@ export default function Home() {
         <section className="py-14 bg-navy text-white relative overflow-hidden bg-noise">
           {/* Custom Banner Pattern Overlay */}
           <div className="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay">
-            <Image 
-              src="/img/igp_background.png" 
-              alt="Indie Global Background Pattern" 
-              fill 
-              className="object-cover" 
+            <Image
+              src="/img/igp_background.png"
+              alt="Indie Global Background Pattern"
+              fill
+              className="object-cover"
             />
           </div>
 
@@ -178,17 +178,17 @@ export default function Home() {
                     <span className="brand-gradient-text italic">Boundaries</span>
                   </h2>
                   <p className="type-body text-white/75 font-light max-w-2xl">
-                    We connect your manuscript to a network of 40,000+ retail partners across 
+                    We connect your manuscript to a network of 40,000+ retail partners across
                     150 countries. Your story doesn't just travel; it resonates globally across every major device and store.
                   </p>
                 </div>
                 <div className="lg:col-span-5 flex justify-center">
-                  <Image 
-                    src="/img/igp_distribution.png" 
-                    alt="Indie Global Publications Distribution Network Graphic" 
-                    width={360} 
-                    height={360} 
-                    className="w-full max-w-[280px] h-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 rounded-2xl bg-white/10 p-3 border border-white/20 backdrop-blur-sm" 
+                  <Image
+                    src="/img/igp_distribution.png"
+                    alt="Indie Global Publications Distribution Network Graphic"
+                    width={360}
+                    height={360}
+                    className="w-full max-w-[280px] h-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 rounded-2xl bg-white/10 p-3 border border-white/20 backdrop-blur-sm"
                   />
                 </div>
               </div>
@@ -224,15 +224,15 @@ export default function Home() {
         <section className="py-14 bg-white border-y border-navy/[0.03] relative overflow-hidden bg-noise">
           <div className="container mx-auto px-6 relative z-10">
             <div className="grid lg:grid-cols-12 gap-8 items-center">
-              
+
               {/* Illustration Column */}
               <div className="lg:col-span-5 flex justify-center">
-                <Image 
-                  src="/img/author_reviews_illustration.png" 
-                  alt="Happy authors review vector illustration" 
-                  width={380} 
-                  height={380} 
-                  className="w-full max-w-[320px] h-auto object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500" 
+                <Image
+                  src="/img/author_reviews_illustration.png"
+                  alt="Happy authors review vector illustration"
+                  width={380}
+                  height={380}
+                  className="w-full max-w-[320px] h-auto object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500"
                 />
               </div>
 
@@ -275,7 +275,7 @@ export default function Home() {
             <AnimatedSection>
               <h2 className="type-h1 font-semibold mb-4 text-navy">
                 Ready to <br />
-                <span className="gold-gradient-text italic">Make History?</span>
+                <span className="gold-gradient-text italic">Make History!</span>
               </h2>
               <p className="type-body text-slate max-w-2xl mx-auto mb-8 font-light">
                 Your manuscript is a legacy in waiting. Let’s build it together.
