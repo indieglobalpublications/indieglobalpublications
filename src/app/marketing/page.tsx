@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SiloNav from '@/components/layout/SiloNav';
@@ -18,18 +19,34 @@ export default function MarketingHubPage() {
     <>
       <Navbar />
       <main>
-        <section className="page-hero pt-32 pb-20">
+        <section className="page-hero">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <SiloNav items={[{ label: 'Home', href: '/' }, { label: 'Marketing' }]} />
             
             <AnimatedSection>
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6">
-                Strategic <span className="emerald-gradient-text">Marketing</span>
-              </h1>
-              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">
-                Finding your audience shouldn't be a mystery. We provide the tools and strategy 
-                to launch your book with impact and sustain global sales.
-              </p>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-7">
+                  <h1 className="type-h1 font-bold mb-4">
+                    Strategic <span className="emerald-gradient-text">Marketing</span>
+                  </h1>
+                  <p className="type-body text-silver max-w-2xl">
+                    Finding your audience shouldn&apos;t be a mystery. We provide the tools and strategy 
+                    to launch your book with impact and sustain global sales.
+                  </p>
+                </div>
+                <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                  <div className="rounded-2xl bg-white/10 p-3 border border-white/15 backdrop-blur-sm">
+                    <Image
+                      src="/img/author_reviews_illustration.png"
+                      alt="Author Marketing and Book Launch Campaigns"
+                      width={320}
+                      height={220}
+                      className="w-full max-w-[260px] h-44 object-contain rounded-xl"
+                      priority
+                    />
+                  </div>
+                </div>
+              </div>
             </AnimatedSection>
           </div>
         </section>

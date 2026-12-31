@@ -4,64 +4,89 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
-const navLinks = [
+interface NavSubItem {
+  label: string;
+  href: string;
+}
+
+interface NavGroup {
+  title: string;
+  href: string;
+  items: NavSubItem[];
+}
+
+interface NavLink {
+  label: string;
+  href: string;
+  groups?: NavGroup[];
+}
+
+const serviceGroups: NavGroup[] = [
+  {
+    title: 'Book Writing',
+    href: '/services/fiction-writing',
+    items: [
+      { label: 'Fiction Writing', href: '/services/fiction-writing' },
+      { label: 'Novel Writing', href: '/services/novel-writing' },
+      { label: 'Fantasy Stories', href: '/services/fantasy-stories' },
+      { label: "Children's Books", href: '/services/childrens-books' },
+      { label: 'Comics & Graphic Novels', href: '/services/comics-graphic-novels' },
+      { label: 'Non-Fiction Writing', href: '/services/non-fiction-writing' },
+      { label: 'Business & Corporate Books', href: '/services/business-corporate-books' },
+      { label: 'Ebook Production', href: '/services/ebook-production' },
+      { label: 'Autobiographies & Biographies', href: '/services/autobiographies-biographies' },
+      { label: 'Memoirs Development', href: '/services/memoirs-development' },
+    ],
+  },
+  {
+    title: 'Editing & Production',
+    href: '/services/master-book-editing',
+    items: [
+      { label: 'Master Book Editing', href: '/services/master-book-editing' },
+      { label: 'Developmental Editing', href: '/services/developmental-editing' },
+      { label: 'Line Editing Options', href: '/services/line-editing-options' },
+      { label: 'Meticulous Proofreading', href: '/services/meticulous-proofreading' },
+      { label: 'Interior Layout Formatting', href: '/services/interior-layout-formatting' },
+      { label: 'Book Cover Design', href: '/services/book-cover-design' },
+      { label: 'Custom Illustrations', href: '/services/custom-illustrations' },
+      { label: 'Premium Book Printing', href: '/services/premium-book-printing' },
+      { label: 'Audiobook Production', href: '/services/audiobook-production' },
+    ],
+  },
+  {
+    title: 'Publishing Channels',
+    href: '/services/self-publishing-management',
+    items: [
+      { label: 'Self-Publishing Management', href: '/services/self-publishing-management' },
+      { label: 'Global Publications Layout', href: '/services/global-publications-layout' },
+      { label: 'Amazon KDP Setup', href: '/services/amazon-kdp-setup' },
+      { label: 'IngramSpark Distribution', href: '/services/ingramspark-distribution' },
+      { label: 'Apple Books Store', href: '/services/apple-books-store' },
+      { label: 'Barnes & Noble Press', href: '/services/barnes-noble-press' },
+      { label: 'Google Play Books', href: '/services/google-play-books' },
+      { label: 'Copyright Cataloging', href: '/services/copyright-cataloging' },
+    ],
+  },
+  {
+    title: 'Marketing & Growth',
+    href: '/services/book-launch-marketing',
+    items: [
+      { label: 'Book Launch Marketing', href: '/services/book-launch-marketing' },
+      { label: 'Author Portfolio Websites', href: '/services/author-portfolio-websites' },
+      { label: 'Web Design & Development', href: '/services/web-design-development' },
+      { label: 'Social Media Marketing', href: '/services/social-media-marketing' },
+      { label: 'Organic Discovery SEO', href: '/services/organic-discovery-seo' },
+      { label: 'PR Distribution & Copywriting', href: '/services/pr-distribution-copywriting' },
+    ],
+  },
+];
+
+const navLinks: NavLink[] = [
   { label: 'Home', href: '/' },
   {
-    label: 'Book Writing',
-    href: '/services/critique',
-    children: [
-      { label: 'Fiction Writing', href: '/services/critique' },
-      { label: 'Novel Writing', href: '/services/critique' },
-      { label: 'Fantasy Stories', href: '/services/critique' },
-      { label: "Children's Books", href: '/services/critique' },
-      { label: 'Comics & Graphic Novels', href: '/services/critique' },
-      { label: 'Non-Fiction Writing', href: '/services/editorial' },
-      { label: 'Business & Corporate Books', href: '/services/editorial' },
-      { label: 'Ebook Production', href: '/services/editorial' },
-      { label: 'Autobiographies & Biographies', href: '/services/editorial' },
-      { label: 'Memoirs Development', href: '/services/editorial' },
-    ],
-  },
-  {
-    label: 'Editing & Production',
-    href: '/services/editorial',
-    children: [
-      { label: 'Master Book Editing', href: '/services/editorial' },
-      { label: 'Developmental Editing', href: '/services/editorial' },
-      { label: 'Line Editing Options', href: '/services/editorial' },
-      { label: 'Meticulous Proofreading', href: '/services/editorial' },
-      { label: 'Interior Layout Formatting', href: '/services/formatting' },
-      { label: 'Book Cover Design', href: '/services/design' },
-      { label: 'Custom Illustrations', href: '/services/design' },
-      { label: 'Premium Book Printing', href: '/services/formatting' },
-      { label: 'Audiobook Production', href: '/services/editorial' },
-    ],
-  },
-  {
-    label: 'Publishing Channels',
-    href: '/services/distribution',
-    children: [
-      { label: 'Self-Publishing Management', href: '/services/distribution' },
-      { label: 'Global Publications Layout', href: '/services/distribution' },
-      { label: 'Amazon KDP Setup', href: '/services/distribution' },
-      { label: 'IngramSpark Distribution', href: '/services/distribution' },
-      { label: 'Apple Books Store', href: '/services/distribution' },
-      { label: 'Barnes & Noble Press', href: '/services/distribution' },
-      { label: 'Google Play Books', href: '/services/distribution' },
-      { label: 'Copyright Cataloging', href: '/services/metadata' },
-    ],
-  },
-  {
-    label: 'Marketing & Growth',
-    href: '/services/marketing',
-    children: [
-      { label: 'Book Launch Marketing', href: '/services/marketing' },
-      { label: 'Author Portfolio Websites', href: '/services/marketing' },
-      { label: 'Web Design & Development', href: '/services/marketing' },
-      { label: 'Social Media Marketing', href: '/services/marketing' },
-      { label: 'Organic Discovery SEO', href: '/services/marketing' },
-      { label: 'PR Distribution & Copywriting', href: '/services/marketing' },
-    ],
+    label: 'Services',
+    href: '/services',
+    groups: serviceGroups,
   },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'FAQ', href: '/#faq' },
@@ -71,7 +96,32 @@ const navLinks = [
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [isScrolling, setIsScrolling] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 40) {
+        setIsScrolling(true);
+      } else {
+        setIsScrolling(false);
+      }
+
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+      scrollTimeoutRef.current = setTimeout(() => {
+        setIsScrolling(false);
+      }, 220);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    };
+  }, []);
+
+  const shouldHide = isScrolling && !mobileOpen && !activeDropdown;
 
   const handleMouseEnter = (label: string, hasChildren: boolean) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -88,10 +138,12 @@ export default function Navbar() {
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 bg-parchment shadow-md border-b border-navy/10 transition-all duration-300"
+      className={`fixed top-0 left-0 right-0 z-50 bg-parchment shadow-md border-b border-navy/10 transition-all duration-300 ${
+        shouldHide ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
+      }`}
     >
       <nav className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
-        <div className="flex items-center justify-between h-24 py-4">
+        <div className="flex items-center justify-between h-20 py-3">
           {/* Logo */}
           <Link href="/" className="flex items-center group shrink-0" aria-label="Indie Global Publications home">
             <Image
@@ -105,9 +157,9 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <ul className="hidden lg:flex items-center gap-1 xl:gap-2 mx-2" role="list">
+          <ul className="hidden lg:flex items-center gap-2 xl:gap-4 mx-4" role="list">
             {navLinks.map((link) => {
-              const hasChildren = (link.children?.length ?? 0) > 0;
+              const hasChildren = (link.groups?.length ?? 0) > 0;
               const isOpen = activeDropdown === link.label;
 
               return (
@@ -116,7 +168,7 @@ export default function Navbar() {
                   onMouseLeave={handleMouseLeave}>
                   <Link
                     href={link.href}
-                    className="px-2.5 xl:px-3.5 py-2 text-[11px] xl:text-xs font-bold tracking-wider uppercase transition-all duration-300 text-navy/85 hover:text-gold whitespace-nowrap inline-flex items-center gap-1"
+                    className="px-3 xl:px-4 py-2 text-xs font-bold tracking-wider uppercase transition-all duration-300 text-navy/85 hover:text-gold whitespace-nowrap inline-flex items-center gap-1.5"
                     aria-haspopup={hasChildren}
                     aria-expanded={isOpen}>
                     {link.label}
@@ -127,10 +179,10 @@ export default function Navbar() {
                     )}
                   </Link>
 
-                  {/* Dropdown */}
+                  {/* Mega-menu Dropdown */}
                   {hasChildren && (
                     <div
-                      className={`absolute top-full left-0 pt-2 w-64 z-50 transition-all duration-300 transform origin-top-left ${isOpen
+                      className={`fixed top-20 left-1/2 -translate-x-1/2 pt-3 w-[920px] max-w-[94vw] z-50 transition-all duration-300 transform origin-top ${isOpen
                           ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
                           : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
                         }`}
@@ -138,16 +190,36 @@ export default function Navbar() {
                       onMouseEnter={() => handleMouseEnter(link.label, hasChildren)}
                       onMouseLeave={handleMouseLeave}
                     >
-                      <div className="rounded-2xl border border-navy/10 py-3 !bg-white shadow-2xl shadow-navy/20 z-50">
-                        {link.children!.map((child) => (
-                          <Link key={child.href} href={child.href}
-                            className="flex items-center gap-3 px-5 py-2.5 text-xs font-bold text-navy hover:text-gold hover:bg-navy/5 transition-all duration-150 uppercase tracking-widest"
-                            role="menuitem"
-                            onClick={() => setActiveDropdown(null)}>
-                            <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-                            {child.label}
-                          </Link>
-                        ))}
+                      <div className="rounded-2xl border border-navy/10 p-6 !bg-white shadow-2xl shadow-navy/20 z-50">
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                          {link.groups!.map((group) => (
+                            <div key={group.title} className="space-y-2">
+                              <Link
+                                href={group.href}
+                                onClick={() => setActiveDropdown(null)}
+                                className="flex items-center justify-between pb-2 border-b border-navy/10 text-xs font-bold uppercase tracking-widest text-navy hover:text-gold transition-colors"
+                              >
+                                <span>{group.title}</span>
+                                <span className="text-gold text-[10px]">→</span>
+                              </Link>
+                              <ul className="space-y-1 pt-1" role="list">
+                                {group.items.map((item) => (
+                                  <li key={item.label}>
+                                    <Link
+                                      href={item.href}
+                                      className="flex items-center gap-2 py-1.5 text-[11px] font-medium text-navy/80 hover:text-gold hover:translate-x-1 transition-all duration-150"
+                                      role="menuitem"
+                                      onClick={() => setActiveDropdown(null)}
+                                    >
+                                      <span className="w-1 h-1 rounded-full bg-gold shrink-0" />
+                                      <span>{item.label}</span>
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   )}
@@ -186,14 +258,30 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}>
                   {link.label}
                 </Link>
-                {link.children && link.children.length > 0 && (
-                  <div className="pl-6 mt-1 space-y-1 bg-navy/[0.02] py-2 rounded-lg">
-                    {link.children.map((child) => (
-                      <Link key={child.href} href={child.href}
-                        className="block px-4 py-2 text-xs font-bold uppercase tracking-widest text-navy/70 hover:text-gold transition-colors"
-                        onClick={() => setMobileOpen(false)}>
-                        • {child.label}
-                      </Link>
+                {link.groups && link.groups.length > 0 && (
+                  <div className="pl-4 mt-2 space-y-4 bg-navy/[0.02] py-3 px-3 rounded-lg">
+                    {link.groups.map((group) => (
+                      <div key={group.title}>
+                        <Link
+                          href={group.href}
+                          className="block px-2 py-1 text-xs font-bold uppercase tracking-widest text-gold-dark hover:text-gold transition-colors"
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          {group.title}
+                        </Link>
+                        <div className="mt-1 space-y-1 pl-2 border-l border-gold/30">
+                          {group.items.map((item) => (
+                            <Link
+                              key={item.label}
+                              href={item.href}
+                              className="block px-2 py-1 text-xs font-medium text-navy/75 hover:text-gold transition-colors"
+                              onClick={() => setMobileOpen(false)}
+                            >
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
                     ))}
                   </div>
                 )}

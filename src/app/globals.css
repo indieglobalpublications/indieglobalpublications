@@ -6,7 +6,10 @@
   --font-body: 'Outfit', system-ui, sans-serif;
   --font-heading: 'Cormorant Garamond', serif;
 
-  /* Minimalist Sophistication Palette */
+  /* 60-30-10 Color System
+     60% Dominant Neutral: Parchment (#FCFBFA)
+     30% Secondary Anchor: Deep Navy (#0A1128) & Espresso (#1E110A)
+     10% Accent: Gold (#D4AF37) */
   --color-navy: #0A1128;
   --color-navy-light: #1C2541;
   --color-slate: #374151;
@@ -15,6 +18,17 @@
   --color-emerald: #10B981;
   --color-parchment: #FCFBFA;
   --color-white: #FFFFFF;
+
+  /* 8-Point Grid Spacing Scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
 }
 
 * {
@@ -151,7 +165,7 @@ h6 {
   }
 
   .page-hero {
-    @apply relative overflow-hidden pt-44 pb-28 text-white border-b border-white/5 bg-gradient-to-br from-espresso-light via-espresso to-espresso-dark;
+    @apply relative overflow-hidden pt-28 pb-12 text-white border-b border-white/5 bg-gradient-to-br from-espresso-light via-espresso to-espresso-dark;
   }
 
   .page-hero h1 {
@@ -160,6 +174,81 @@ h6 {
 
   .page-hero p {
     color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  /* ── Modular Type Scale (1.25 Major Third, fluid for 100% zoom) ── */
+  .type-display {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .type-h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+
+  .type-h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+
+  .type-h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+    line-height: 1.25;
+  }
+
+  .type-body {
+    font-family: var(--font-body);
+    font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
+    line-height: 1.65;
+  }
+
+  .type-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* ── Micro-Interactions ── */
+  .micro-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  .micro-lift:hover {
+    transform: translateY(-3px);
+  }
+  .micro-lift:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* ── Scroll-Triggered Reveal Animations ── */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

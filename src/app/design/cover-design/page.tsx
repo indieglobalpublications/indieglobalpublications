@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SiloNav from '@/components/layout/SiloNav';
@@ -80,7 +81,7 @@ export default function CoverDesignPage() {
     <>
       <Navbar />
       <main>
-        <section className="page-hero pt-32 pb-20">
+        <section className="page-hero">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <SiloNav items={[
               { label: 'Home', href: '/' }, 
@@ -89,13 +90,29 @@ export default function CoverDesignPage() {
             ]} />
             
             <AnimatedSection>
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6">
-                Cover <span className="emerald-gradient-text">Design</span>
-              </h1>
-              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed">
-                They say don't judge a book by its cover, but everyone does. We ensure yours makes 
-                an unforgettable first impression, blending artistic excellence with market strategy.
-              </p>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-7">
+                  <h1 className="type-h1 font-bold mb-4">
+                    Cover <span className="emerald-gradient-text">Design</span>
+                  </h1>
+                  <p className="type-body text-silver max-w-2xl">
+                    They say don&apos;t judge a book by its cover, but everyone does. We ensure yours makes 
+                    an unforgettable first impression, blending artistic excellence with market strategy.
+                  </p>
+                </div>
+                <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                  <div className="rounded-2xl bg-white/10 p-3 border border-white/15 backdrop-blur-sm">
+                    <Image
+                      src="/img/igp_cover.png"
+                      alt="Custom Book Cover Design Showcase"
+                      width={320}
+                      height={220}
+                      className="w-full max-w-[260px] h-44 object-contain rounded-xl"
+                      priority
+                    />
+                  </div>
+                </div>
+              </div>
             </AnimatedSection>
           </div>
         </section>

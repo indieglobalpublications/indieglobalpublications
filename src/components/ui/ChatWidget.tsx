@@ -47,6 +47,13 @@ export default function ChatWidget() {
     }
   }, [open]);
 
+  // Allow external CTA buttons to open the chat widget
+  useEffect(() => {
+    const handleOpen = () => setOpen(true);
+    window.addEventListener('open-chat-widget', handleOpen);
+    return () => window.removeEventListener('open-chat-widget', handleOpen);
+  }, []);
+
   const sendMessage = async () => {
     const text = input.trim();
     if (!text || loading) return;

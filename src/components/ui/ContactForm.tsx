@@ -55,14 +55,14 @@ export default function ContactForm() {
   if (submitted) {
     return (
       <div className="relative">
-        <div className="glass-card p-12 md:p-20 border-none relative z-10 text-center animate-fade-in">
-          <div className="w-20 h-20 bg-jade/10 text-jade rounded-full flex items-center justify-center mx-auto mb-8">
-            <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="glass-card p-8 md:p-10 border-none relative z-10 text-center animate-fade-in">
+          <div className="w-16 h-16 bg-jade/10 text-jade rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h3 className="text-4xl font-serif font-bold text-navy mb-6">Inquiry Received</h3>
-          <p className="text-xl text-slate font-light leading-relaxed max-w-lg mx-auto mb-10">
+          <h3 className="type-h2 font-serif font-bold text-navy mb-4">Inquiry Received</h3>
+          <p className="type-body text-slate font-light max-w-lg mx-auto mb-6">
             Thank you, <span className="font-semibold text-navy">{formData.name}</span>. We've received your request to start working on your book and will get back to you within 24 hours.
           </p>
           <button 
@@ -82,7 +82,7 @@ export default function ContactForm() {
 
   return (
     <div className="relative">
-      <div className="glass-card p-12 md:p-20 border-none relative z-10">
+      <div className="glass-card p-6 md:p-10 border-none relative z-10">
         <div className="mb-12">
           <h3 className="text-3xl font-semibold text-navy mb-4 font-serif">Start Your Project</h3>
           <p className="text-slate font-light">Tell us about your manuscript and we'll help you choose the right path.</p>

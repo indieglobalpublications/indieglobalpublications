@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SiloNav from '@/components/layout/SiloNav';
@@ -40,15 +41,31 @@ export default function FAQPage() {
     <>
       <Navbar />
       <main>
-        <section className="page-hero pt-32 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <section className="page-hero">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <SiloNav items={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]} />
-            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6">
-              Knowledge <span className="emerald-gradient-text">Base</span>
-            </h1>
-            <p className="text-lg md:text-xl text-silver max-w-2xl mx-auto">
-              Everything you need to know about publishing with Indie Global Publications.
-            </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7">
+                <h1 className="type-h1 font-bold mb-4">
+                  Knowledge <span className="emerald-gradient-text">Base</span>
+                </h1>
+                <p className="type-body text-silver max-w-2xl">
+                  Everything you need to know about publishing with Indie Global Publications.
+                </p>
+              </div>
+              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                <div className="rounded-2xl bg-white/10 p-3 border border-white/15 backdrop-blur-sm">
+                  <Image
+                    src="/img/igp_layout.png"
+                    alt="Publishing Knowledge Base & Formatting Guide"
+                    width={300}
+                    height={200}
+                    className="w-full max-w-[240px] h-40 object-contain rounded-xl"
+                    priority
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

@@ -127,7 +127,7 @@ export default function Bookshelf() {
   };
 
   return (
-    <section className="py-32 bg-gradient-to-b from-espresso-dark to-espresso relative overflow-hidden bg-noise text-white">
+    <section className="py-16 bg-gradient-to-b from-espresso-dark to-espresso relative overflow-hidden bg-noise text-white">
       {/* Background Orbs */}
       <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-gold/5 blur-[150px] rounded-full pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-silver/5 blur-[150px] rounded-full pointer-events-none" />
@@ -135,14 +135,14 @@ export default function Bookshelf() {
       <div className="container mx-auto px-6 relative z-10">
         
         {/* Header Block */}
-        <div className="flex flex-col items-center text-center mb-20 max-w-4xl mx-auto">
-          <span className="px-4 py-2 bg-silver/10 border border-silver/20 text-silver font-sans text-xs md:text-sm tracking-wide rounded mb-6">
+        <div className="flex flex-col items-center text-center mb-10 max-w-3xl mx-auto">
+          <span className="px-4 py-1.5 bg-silver/10 border border-silver/20 text-silver font-sans text-xs tracking-wide rounded mb-4">
             The Portfolio
           </span>
-          <h2 className="text-5xl md:text-7xl font-serif font-bold text-white mb-6">
+          <h2 className="type-h2 font-serif font-bold text-white mb-4">
             Our Recent Collections
           </h2>
-          <p className="text-lg md:text-xl text-silver/80 font-sans font-light leading-relaxed text-balance">
+          <p className="type-body text-silver/80 font-sans font-light text-balance">
             Our recent work done by our unique talent pool with various skillsets has made us specialize in several genres for catering to ghostwriting purposes of the clients belonging to various industries.
           </p>
         </div>

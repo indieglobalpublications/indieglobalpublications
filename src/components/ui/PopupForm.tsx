@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 
 interface FormData {
   name: string;
+  phone: string;
   email: string;
   service: string;
   about: string;
@@ -24,6 +25,7 @@ export default function PopupForm() {
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState<FormData>({
     name: '',
+    phone: '',
     email: '',
     service: '',
     about: '',
@@ -31,7 +33,20 @@ export default function PopupForm() {
 
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), 1400);
-    return () => clearTimeout(t);
+    const handleOpen = () => {
+      setSubmitted(false);
+      setVisible(true);
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setVisible(false);
+    };
+    window.addEventListener('open-popup-form', handleOpen);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('open-popup-form', handleOpen);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const close = () => setVisible(false);
@@ -42,9 +57,23 @@ export default function PopupForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email) return;
+    if (!form.name || !form.email || !form.phone) return;
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1000));
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          formType: 'popup',
+          name: form.name,
+          phone: form.phone,
+          email: form.email,
+          message: `Service: ${form.service || 'Not specified'}\nAbout: ${form.about || 'N/A'}`,
+        }),
+      });
+    } catch {
+      // Fallback gracefully if mail server is not configured
+    }
     setLoading(false);
     setSubmitted(true);
     setTimeout(close, 3200);
@@ -54,11 +83,12 @@ export default function PopupForm() {
 
   return (
     <div
-      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-[99999] flex justify-center overflow-y-auto p-3 sm:p-6"
       style={{ background: 'rgba(10,17,40,0.6)', backdropFilter: 'blur(4px)' }}
       onClick={(e) => e.target === e.currentTarget && close()}
     >
       <div
+        className="my-auto"
         style={{
           background: '#FCFBFA',
           border: '1px solid #e5ddd0',
@@ -101,8 +131,8 @@ export default function PopupForm() {
           <div>
             {/* Consultant card */}
             <div style={{
-              display: 'flex', alignItems: 'center', gap: '14px',
-              padding: '20px 28px 18px',
+              display: 'flex', alignItems: 'center', gap: '12px',
+              padding: '14px 22px',
               borderBottom: '1px solid #ede8e0',
               background: '#faf7f2',
             }}>
@@ -142,21 +172,18 @@ export default function PopupForm() {
             </div>
 
             {/* Body */}
-            <div style={{ padding: '28px 28px 24px' }}>
+            <div style={{ padding: '24px' }}>
               <h2 style={{
-                fontFamily: 'var(--font-heading)', fontSize: '1.65rem',
-                color: '#0A1128', fontWeight: 600, lineHeight: 1.25, marginBottom: '8px',
+                fontFamily: 'var(--font-heading)', fontSize: '1.55rem',
+                color: '#0A1128', fontWeight: 600, lineHeight: 1.2, marginBottom: '16px',
               }}>
                 Let&apos;s talk about your book
               </h2>
-              <p style={{ fontSize: '0.875rem', color: '#6b7280', lineHeight: 1.6, marginBottom: '22px' }}>
-                Share a few details and we&apos;ll put together the right plan for your manuscript — no pressure, just a conversation.
-              </p>
 
               <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
-                {/* Name + Email */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                {/* Name + Phone */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="pf-name" style={labelStyle}>Your name</label>
                     <input
@@ -169,16 +196,29 @@ export default function PopupForm() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="pf-email" style={labelStyle}>Email address</label>
+                    <label htmlFor="pf-phone" style={labelStyle}>Phone number</label>
                     <input
-                      id="pf-email" name="email" type="email" required
-                      value={form.email} onChange={handleChange}
-                      placeholder="you@email.com"
+                      id="pf-phone" name="phone" type="tel" required
+                      value={form.phone} onChange={handleChange}
+                      placeholder="+1 (555) 234-5678"
                       style={inputStyle}
                       onFocus={(e) => applyFocus(e.currentTarget)}
                       onBlur={(e) => removeFocus(e.currentTarget)}
                     />
                   </div>
+                </div>
+
+                {/* Email */}
+                <div>
+                  <label htmlFor="pf-email" style={labelStyle}>Email address</label>
+                  <input
+                    id="pf-email" name="email" type="email" required
+                    value={form.email} onChange={handleChange}
+                    placeholder="you@email.com"
+                    style={inputStyle}
+                    onFocus={(e) => applyFocus(e.currentTarget)}
+                    onBlur={(e) => removeFocus(e.currentTarget)}
+                  />
                 </div>
 
                 {/* Service */}
@@ -205,7 +245,7 @@ export default function PopupForm() {
                     <span style={{ color: '#9ca3af', fontWeight: 400 }}>(optional)</span>
                   </label>
                   <textarea
-                    id="pf-about" name="about" rows={3}
+                    id="pf-about" name="about" rows={2}
                     value={form.about} onChange={handleChange}
                     placeholder="Genre, where you are in the writing process, any specific goals..."
                     style={{ ...inputStyle, resize: 'none', lineHeight: 1.5 }}
@@ -217,25 +257,30 @@ export default function PopupForm() {
                 {/* Submit */}
                 <button
                   type="submit"
-                  disabled={loading || !form.name || !form.email}
+                  disabled={loading || !form.name || !form.email || !form.phone}
+                  className="active:scale-[0.98]"
                   style={{
                     width: '100%', padding: '12px 20px',
-                    background: form.name && form.email ? '#0A1128' : '#e5e7eb',
-                    color: form.name && form.email ? '#FCFBFA' : '#9ca3af',
+                    background: form.name && form.email && form.phone ? '#0A1128' : '#e5e7eb',
+                    color: form.name && form.email && form.phone ? '#FCFBFA' : '#9ca3af',
                     border: 'none', borderRadius: '10px',
                     fontSize: '0.9rem', fontWeight: 600,
-                    cursor: form.name && form.email ? 'pointer' : 'not-allowed',
-                    transition: 'background .2s, transform .1s',
+                    cursor: form.name && form.email && form.phone ? 'pointer' : 'not-allowed',
+                    transition: 'background .2s, transform .15s, box-shadow .2s',
                     letterSpacing: '0.01em',
                     marginTop: '4px',
                   }}
                   onMouseEnter={(e) => {
-                    if (form.name && form.email)
+                    if (form.name && form.email && form.phone) {
                       e.currentTarget.style.background = '#1C2541';
+                      e.currentTarget.style.boxShadow = '0 8px 20px rgba(10, 17, 40, 0.2)';
+                    }
                   }}
                   onMouseLeave={(e) => {
-                    if (form.name && form.email)
+                    if (form.name && form.email && form.phone) {
                       e.currentTarget.style.background = '#0A1128';
+                      e.currentTarget.style.boxShadow = 'none';
+                    }
                   }}
                 >
                   {loading ? (
@@ -255,7 +300,7 @@ export default function PopupForm() {
                 </button>
 
                 {/* Trust line */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', paddingTop: '4px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '8px 14px', paddingTop: '2px' }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.75rem', color: '#9ca3af' }}>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#6b7280' }}>
                       <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />

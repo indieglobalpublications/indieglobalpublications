@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { SERVICES_CATALOG } from '@/lib/servicesCatalog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.indieglobalpublications.com';
@@ -6,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = [
     '',
+    '/services',
+    ...SERVICES_CATALOG.map((s) => `/services/${s.slug}`),
     '/editorial',
     '/editorial/manuscript-critique',
     '/editorial/line-editing',

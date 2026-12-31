@@ -67,11 +67,11 @@ export default function HeroContactForm() {
   }
 
   return (
-    <div className="w-full max-w-md bg-white p-8 md:p-10 rounded shadow-2xl border border-gray-100 animate-fade-in relative z-10">
-      <h2 className="text-espresso font-serif text-3xl font-bold uppercase tracking-wider mb-6 text-center border-b border-gray-100 pb-4">
+    <div className="w-full max-w-md bg-white p-6 md:p-8 rounded-lg shadow-2xl border border-gray-100 animate-fade-in relative z-10">
+      <h2 className="text-espresso font-serif text-2xl font-bold uppercase tracking-wider mb-4 text-center border-b border-gray-100 pb-3">
         Contact Form
       </h2>
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-3">
         <div>
           <input
             type="text"
@@ -79,7 +79,7 @@ export default function HeroContactForm() {
             required
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="w-full px-4 py-3.5 border border-gray-200 rounded text-espresso placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors font-sans"
+            className="w-full px-4 py-2.5 text-sm border border-gray-200 rounded text-espresso placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all font-sans"
           />
         </div>
         <div>
@@ -89,7 +89,7 @@ export default function HeroContactForm() {
             required
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className="w-full px-4 py-3.5 border border-gray-200 rounded text-espresso placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors font-sans"
+            className="w-full px-4 py-2.5 text-sm border border-gray-200 rounded text-espresso placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all font-sans"
           />
         </div>
         <div>
@@ -99,26 +99,26 @@ export default function HeroContactForm() {
             required
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-            className="w-full px-4 py-3.5 border border-gray-200 rounded text-espresso placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors font-sans"
+            className="w-full px-4 py-2.5 text-sm border border-gray-200 rounded text-espresso placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all font-sans"
           />
         </div>
         <div>
           <textarea
             placeholder="Your Message"
-            rows={4}
+            rows={3}
             required
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            className="w-full px-4 py-3.5 border border-gray-200 rounded text-espresso placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-none font-sans"
+            className="w-full px-4 py-2.5 text-sm border border-gray-200 rounded text-espresso placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all resize-none font-sans"
           ></textarea>
         </div>
-        <span className="text-xs text-gray-500 block text-center mt-2 leading-relaxed font-sans">
+        <span className="text-[11px] text-gray-500 block text-center mt-1 leading-relaxed font-sans">
           By submitting, you consent to receive SMS from us.
         </span>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-4 bg-espresso hover:bg-espresso-light hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold text-white font-sans font-bold tracking-widest uppercase transition-all duration-300 rounded shadow-md flex items-center justify-center gap-2"
+          className="w-full py-3.5 bg-espresso hover:bg-espresso-light hover:shadow-lg active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold text-white font-sans font-bold tracking-widest uppercase transition-all duration-300 rounded shadow-md flex items-center justify-center gap-2 text-xs md:text-sm"
         >
           {isSubmitting ? (
             <>

@@ -44,13 +44,13 @@ export default function GetInTouchSection() {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-[#FCFBFA] border-t border-gray-100 text-midnight relative">
+    <section className="py-16 bg-[#FCFBFA] border-t border-gray-100 text-midnight relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           
           {/* Left Column: Contact Info */}
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <h2 className="text-4xl md:text-5.5xl font-serif font-bold text-espresso mb-12 tracking-tight">
+            <h2 className="type-h2 font-serif font-bold text-espresso mb-8 tracking-tight">
               Get in touch
             </h2>
             
@@ -102,7 +102,7 @@ export default function GetInTouchSection() {
           </div>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7 w-full bg-white p-8 md:p-12 rounded-xl shadow-xl shadow-gray-100/50 border border-gray-100">
+          <div className="lg:col-span-7 w-full bg-white p-6 md:p-8 rounded-xl shadow-xl shadow-gray-100/50 border border-gray-100">
             {isSubmitted ? (
               <div className="text-center py-12 animate-fade-in font-sans">
                 <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -125,7 +125,7 @@ export default function GetInTouchSection() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8 font-sans">
+              <form onSubmit={handleSubmit} className="space-y-6 font-sans">
                 
                 {/* 2-Column Row 1: First Name & Last Name */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

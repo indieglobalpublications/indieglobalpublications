@@ -1,13 +1,16 @@
+import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SiloNav from '@/components/layout/SiloNav';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import GlassCard from '@/components/ui/GlassCard';
+import { SERVICES_CATALOG } from '@/lib/servicesCatalog';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Our Services | Indie Global Publications',
-  description: 'Explore our comprehensive suite of publishing services including editorial, design, distribution, and marketing.',
+  description: 'Explore our comprehensive suite of publishing services including book writing, editing, design, distribution, and marketing.',
   alternates: {
     canonical: 'https://www.indieglobalpublications.com/services',
   },
@@ -61,35 +64,98 @@ const mainServices = [
   },
 ];
 
+const CATEGORIES = [
+  'Book Writing',
+  'Editing & Production',
+  'Publishing Channels',
+  'Marketing & Growth',
+] as const;
+
 export default function ServicesPage() {
   return (
     <>
       <Navbar />
       <main>
-        <section className="page-hero pt-32 pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <section className="page-hero">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <SiloNav items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />
-            
+
             <AnimatedSection>
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6">
-                Publishing <span className="brand-gradient-text">Excellence</span>
-              </h1>
-              <p className="text-lg md:text-xl text-silver max-w-3xl mx-auto leading-relaxed mb-10">
-                A bespoke publishing partner for authors who value quality over compromise. 
-                Explore our comprehensive suite of services below.
-              </p>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-7 text-left">
+                  <h1 className="type-h1 font-bold mb-4">
+                    Publishing <span className="brand-gradient-text">Excellence</span>
+                  </h1>
+                  <p className="type-body text-silver max-w-2xl">
+                    A bespoke publishing partner for authors who value quality over compromise. 
+                    Explore our core pillars and 33 specialized services below.
+                  </p>
+                </div>
+                <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                  <div className="rounded-2xl bg-white/10 p-3 border border-white/15 backdrop-blur-sm">
+                    <Image
+                      src="/img/igp_hero.png"
+                      alt="Indie Global Publications Publishing Services"
+                      width={340}
+                      height={220}
+                      className="w-full max-w-[280px] h-44 object-contain rounded-xl"
+                      priority
+                    />
+                  </div>
+                </div>
+              </div>
             </AnimatedSection>
           </div>
         </section>
 
-        <section className="py-20 bg-midnight-deep">
+        <section className="py-12 bg-midnight-deep">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {mainServices.map((service, index) => (
-                <AnimatedSection key={service.title} delay={index * 100}>
+                <AnimatedSection key={service.title} delay={index * 80}>
                   <GlassCard {...service} />
                 </AnimatedSection>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* All 33 Services Directory */}
+        <section className="py-14 bg-parchment border-t border-navy/5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <AnimatedSection>
+              <div className="text-center mb-10">
+                <span className="section-tag mb-3">Full Capabilities</span>
+                <h2 className="type-h2 font-semibold text-navy">
+                  Every Service, <span className="gold-gradient-text italic">Tailored to Your Book</span>
+                </h2>
+              </div>
+            </AnimatedSection>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {CATEGORIES.map((category) => {
+                const items = SERVICES_CATALOG.filter((s) => s.category === category);
+                return (
+                  <div key={category} className="glass-card p-6 rounded-2xl border border-navy/5 bg-white">
+                    <h3 className="text-sm font-bold uppercase tracking-widest text-navy pb-3 mb-4 border-b border-navy/10">
+                      {category}
+                    </h3>
+                    <ul className="space-y-2" role="list">
+                      {items.map((item) => (
+                        <li key={item.slug}>
+                          <Link
+                            href={`/services/${item.slug}`}
+                            className="flex items-center gap-2 py-1 text-sm text-slate hover:text-gold transition-colors"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
+                            <span>{item.title}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

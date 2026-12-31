@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SiloNav from '@/components/layout/SiloNav';
@@ -43,18 +44,34 @@ export default function DesignHubPage() {
     <>
       <Navbar />
       <main>
-        <section className="page-hero pt-32 pb-20">
+        <section className="page-hero">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <SiloNav items={[{ label: 'Home', href: '/' }, { label: 'Design' }]} />
             
             <AnimatedSection>
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6">
-                Premium <span className="emerald-gradient-text">Design</span>
-              </h1>
-              <p className="text-lg md:text-xl text-silver max-w-3xl leading-relaxed mb-10">
-                Visual storytelling that starts from the outside in. From iconic covers to meticulous interior 
-                formatting, we ensure your book is as beautiful as the story it tells.
-              </p>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-7">
+                  <h1 className="type-h1 font-bold mb-4">
+                    Premium <span className="emerald-gradient-text">Design</span>
+                  </h1>
+                  <p className="type-body text-silver max-w-2xl">
+                    Visual storytelling that starts from the outside in. From iconic covers to meticulous interior 
+                    formatting, we ensure your book is as beautiful as the story it tells.
+                  </p>
+                </div>
+                <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                  <div className="rounded-2xl bg-white/10 p-3 border border-white/15 backdrop-blur-sm">
+                    <Image
+                      src="/img/igp_cover.png"
+                      alt="Book Cover and Interior Design Showcase"
+                      width={320}
+                      height={220}
+                      className="w-full max-w-[260px] h-44 object-contain rounded-xl"
+                      priority
+                    />
+                  </div>
+                </div>
+              </div>
             </AnimatedSection>
           </div>
         </section>

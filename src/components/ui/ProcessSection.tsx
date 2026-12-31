@@ -27,29 +27,29 @@ const steps = [
 
 const ProcessSection = () => {
   return (
-    <section className="py-24 relative overflow-hidden bg-parchment">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+    <section className="py-14 relative overflow-hidden bg-parchment">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-10">
           <span className="section-tag mb-4">Our Methodology</span>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-plum">
+          <h2 className="type-h2 font-bold mb-3 text-plum">
             The <span className="amber-gradient-text">Publishing Journey</span>
           </h2>
-          <p className="text-plum/60 max-w-2xl mx-auto">
+          <p className="type-body text-plum/60 max-w-2xl mx-auto">
             From initial concept to global distribution, we demystify every step of the process.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
           {/* Connecting line for desktop */}
           <div className="hidden lg:block absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-amber/20 to-transparent -translate-y-12" />
           
           {steps.map((step, index) => (
             <div key={step.number} className="relative group">
-              <div className="glass-card p-8 h-full flex flex-col items-center text-center bg-white/60">
-                <div className="w-16 h-16 rounded-2xl bg-amber/10 border border-amber/20 flex items-center justify-center mb-6 group-hover:bg-amber/20 group-hover:border-amber/40 transition-all duration-300">
-                  <span className="text-2xl font-bold text-amber">{step.number}</span>
+              <div className="glass-card p-6 h-full flex flex-col items-center text-center bg-white/60">
+                <div className="w-12 h-12 rounded-xl bg-amber/10 border border-amber/20 flex items-center justify-center mb-4 group-hover:bg-amber/20 group-hover:border-amber/40 transition-all duration-300">
+                  <span className="text-xl font-bold text-amber">{step.number}</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-plum">{step.title}</h3>
+                <h3 className="text-xl font-bold mb-2 text-plum">{step.title}</h3>
                 <p className="text-plum/70 leading-relaxed text-sm">
                   {step.description}
                 </p>

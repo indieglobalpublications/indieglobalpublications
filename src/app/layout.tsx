@@ -3,6 +3,7 @@ import { Outfit, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
 import ChatWidget from '@/components/ui/ChatWidget';
 import PopupForm from '@/components/ui/PopupForm';
+import ScrollProgress from '@/components/ui/ScrollProgress';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/favicon.png" />
       </head>
       <body className={`bg-parchment text-navy font-sans antialiased ${outfit.variable} ${cormorantGaramond.variable}`}>
+        <ScrollProgress />
         <div className="noise-overlay" />
         {children}
         <ChatWidget />
